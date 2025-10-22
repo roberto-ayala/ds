@@ -1,0 +1,110 @@
+{
+  "grid": {
+    "columns": {
+      "1": {
+        "value": "1",
+        "type": "number",
+        "description": "Single column grid"
+      },
+      "2": {
+        "value": "2",
+        "type": "number",
+        "description": "2 column grid"
+      },
+      "3": {
+        "value": "3",
+        "type": "number",
+        "description": "3 column grid"
+      },
+      "4": {
+        "value": "4",
+        "type": "number",
+        "description": "4 column grid"
+      },
+      "5": {
+        "value": "5",
+        "type": "number",
+        "description": "5 column grid"
+      },
+      "6": {
+        "value": "6",
+        "type": "number",
+        "description": "6 column grid"
+      },
+      "8": {
+        "value": "8",
+        "type": "number",
+        "description": "8 column grid"
+      },
+      "12": {
+        "value": "12",
+        "type": "number",
+        "description": "12 column grid (standard)"
+      }
+    },
+    "gap": {
+      "none": {
+        "value": "0",
+        "type": "dimension",
+        "description": "No gap"
+      },
+      "xs": {
+        "value": "4px",
+        "type": "dimension",
+        "description": "Extra small gap"
+      },
+      "sm": {
+        "value": "8px",
+        "type": "dimension",
+        "description": "Small gap"
+      },
+      "md": {
+        "value": "16px",
+        "type": "dimension",
+        "description": "Medium gap (default)"
+      },
+      "lg": {
+        "value": "24px",
+        "type": "dimension",
+        "description": "Large gap"
+      },
+      "xl": {
+        "value": "32px",
+        "type": "dimension",
+        "description": "Extra large gap"
+      },
+      "2xl": {
+        "value": "48px",
+        "type": "dimension",
+        "description": "2X large gap"
+      }
+    },
+    "rows": {
+      "1": {
+        "value": "1",
+        "type": "number",
+        "description": "Single row"
+      },
+      "2": {
+        "value": "2",
+        "type": "number",
+        "description": "2 rows"
+      },
+      "3": {
+        "value": "3",
+        "type": "number",
+        "description": "3 rows"
+      },
+      "4": {
+        "value": "4",
+        "type": "number",
+        "description": "4 rows"
+      },
+      "6": {
+        "value": "6",
+        "type": "number",
+        "description": "6 rows"
+      }
+    }
+  }
+}

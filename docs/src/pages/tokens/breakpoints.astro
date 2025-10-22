@@ -1,0 +1,334 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const breakpoints = [
+  { name: 'XS', token: '--sd-breakpoint-xs', value: '320px', description: 'Móviles pequeños' },
+  { name: 'SM', token: '--sd-breakpoint-sm', value: '640px', description: 'Móviles' },
+  { name: 'MD', token: '--sd-breakpoint-md', value: '768px', description: 'Tablets' },
+  { name: 'LG', token: '--sd-breakpoint-lg', value: '1024px', description: 'Laptops' },
+  { name: 'XL', token: '--sd-breakpoint-xl', value: '1280px', description: 'Desktops' },
+  { name: '2XL', token: '--sd-breakpoint-2xl', value: '1536px', description: 'Pantallas grandes' },
+  { name: '3XL', token: '--sd-breakpoint-3xl', value: '1920px', description: 'Ultra wide' },
+];
+
+const mediaQueryExample = '/* Mobile first approach */\n.container {\n  padding: 16px;\n}\n\n/* Tablets y superior */\n@media (min-width: 768px) {\n  .container {\n    padding: 24px;\n  }\n}\n\n/* Desktops y superior */\n@media (min-width: 1280px) {\n  .container {\n    padding: 32px;\n  }\n}';
+
+const gridExample = '.grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 16px;\n}\n\n@media (min-width: 768px) {\n  .grid {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n@media (min-width: 1024px) {\n  .grid {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}\n\n@media (min-width: 1536px) {\n  .grid {\n    grid-template-columns: repeat(4, 1fr);\n  }\n}';
+
+const typographyExample = '.heading {\n  font-size: 24px;\n}\n\n@media (min-width: 768px) {\n  .heading {\n    font-size: 32px;\n  }\n}\n\n@media (min-width: 1280px) {\n  .heading {\n    font-size: 48px;\n  }\n}';
+
+const containerExample = '.container {\n  width: 100%;\n  max-width: 1280px; /* --sd-breakpoint-xl */\n  margin: 0 auto;\n  padding: 0 16px;\n}\n\n@media (min-width: 768px) {\n  .container {\n    padding: 0 24px;\n  }\n}\n\n@media (min-width: 1280px) {\n  .container {\n    padding: 0 32px;\n  }\n}';
+---
+
+<DocsLayout title="Breakpoints">
+  <p class="lead">
+    Puntos de quiebre responsive para diseño mobile-first.
+  </p>
+
+  <section>
+    <h2>Breakpoints Disponibles</h2>
+    <p>Sistema de 7 breakpoints que cubre desde móviles hasta pantallas ultra wide.</p>
+
+    <div class="breakpoints-list">
+      {breakpoints.map(({ name, token, value, description }) => (
+        <div class="breakpoint-item">
+          <div class="breakpoint-visual">
+            <div class="screen-icon" data-size={name.toLowerCase()}></div>
+          </div>
+          <div class="breakpoint-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+            <p class="description">{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Responsive Demo</h2>
+    <p>Redimensiona la ventana para ver los cambios:</p>
+    <div class="responsive-demo">
+      <div class="demo-box xs">XS (320px+)</div>
+      <div class="demo-box sm">SM (640px+)</div>
+      <div class="demo-box md">MD (768px+)</div>
+      <div class="demo-box lg">LG (1024px+)</div>
+      <div class="demo-box xl">XL (1280px+)</div>
+      <div class="demo-box xl2">2XL (1536px+)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Media Queries</h2>
+    <p>Usa los breakpoints en tus media queries:</p>
+    <CodeBlock lang="css" code={mediaQueryExample} />
+  </section>
+
+  <section>
+    <h2>Grid Responsive</h2>
+    <div class="grid-demo">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+    </div>
+    <CodeBlock lang="css" code={gridExample} />
+  </section>
+
+  <section>
+    <h2>Tipografía Responsive</h2>
+    <CodeBlock lang="css" code={typographyExample} />
+  </section>
+
+  <section>
+    <h2>Container con Max-Width</h2>
+    <CodeBlock lang="css" code={containerExample} />
+  </section>
+
+  <section>
+    <h2>Buenas Prácticas</h2>
+    <ul>
+      <li>Usa <strong>mobile-first</strong>: estilos base para móvil, media queries para pantallas más grandes</li>
+      <li>Usa <code>min-width</code> en lugar de <code>max-width</code> para mobile-first</li>
+      <li>Evita demasiados breakpoints personalizados, usa los tokens predefinidos</li>
+      <li>Prueba tu diseño en diferentes tamaños de pantalla</li>
+      <li>Considera touch vs mouse para diferentes breakpoints</li>
+    </ul>
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  section ul li {
+    padding: var(--sd-spacing-2) 0;
+    padding-left: var(--sd-spacing-6);
+    position: relative;
+  }
+
+  section ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--sd-color-primary);
+  }
+
+  section ul li code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  .breakpoints-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-3);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .breakpoint-item {
+    display: flex;
+    gap: var(--sd-spacing-4);
+    align-items: center;
+    padding: var(--sd-spacing-4);
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+  }
+
+  .breakpoint-visual {
+    width: 80px;
+    height: 60px;
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .screen-icon {
+    background: var(--sd-color-primary);
+    border-radius: 2px;
+  }
+
+  .screen-icon[data-size="xs"] {
+    width: 20px;
+    height: 40px;
+  }
+
+  .screen-icon[data-size="sm"] {
+    width: 30px;
+    height: 40px;
+  }
+
+  .screen-icon[data-size="md"] {
+    width: 40px;
+    height: 30px;
+  }
+
+  .screen-icon[data-size="lg"] {
+    width: 50px;
+    height: 35px;
+  }
+
+  .screen-icon[data-size="xl"] {
+    width: 60px;
+    height: 40px;
+  }
+
+  .screen-icon[data-size="2xl"] {
+    width: 70px;
+    height: 40px;
+  }
+
+  .screen-icon[data-size="3xl"] {
+    width: 75px;
+    height: 35px;
+  }
+
+  .breakpoint-info {
+    flex: 1;
+  }
+
+  .breakpoint-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+    color: var(--sd-color-text-primary);
+    font-size: var(--sd-font-size-lg);
+  }
+
+  .breakpoint-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .breakpoint-info .value {
+    display: block;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-tertiary);
+    margin-bottom: var(--sd-spacing-2);
+    font-weight: var(--sd-font-weight-semibold);
+  }
+
+  .breakpoint-info .description {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  .responsive-demo {
+    display: grid;
+    gap: var(--sd-spacing-2);
+    margin: var(--sd-spacing-4) 0;
+  }
+
+  .demo-box {
+    padding: var(--sd-spacing-4);
+    background: var(--sd-color-bg-tertiary);
+    border-radius: var(--sd-border-radius-md);
+    text-align: center;
+    font-weight: var(--sd-font-weight-medium);
+    display: none;
+  }
+
+  .demo-box.xs {
+    background: #fee2e2;
+    color: #991b1b;
+    display: block;
+  }
+
+  @media (min-width: 640px) {
+    .demo-box.sm {
+      background: #fef3c7;
+      color: #92400e;
+      display: block;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .demo-box.md {
+      background: #d1fae5;
+      color: #065f46;
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .demo-box.lg {
+      background: #dbeafe;
+      color: #1e40af;
+      display: block;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .demo-box.xl {
+      background: #e0e7ff;
+      color: #3730a3;
+      display: block;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .demo-box.xl2 {
+      background: #fae8ff;
+      color: #6b21a8;
+      display: block;
+    }
+  }
+
+  .grid-demo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sd-spacing-4);
+    margin: var(--sd-spacing-4) 0;
+  }
+
+  @media (min-width: 768px) {
+    .grid-demo {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-demo {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .grid-demo {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .grid-item {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-primary);
+    color: white;
+    border-radius: var(--sd-border-radius-md);
+    text-align: center;
+    font-weight: var(--sd-font-weight-semibold);
+    font-size: var(--sd-font-size-xl);
+  }
+</style>

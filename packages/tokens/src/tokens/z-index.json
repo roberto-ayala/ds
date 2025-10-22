@@ -1,0 +1,54 @@
+{
+  "z-index": {
+    "base": {
+      "value": "0",
+      "type": "number",
+      "description": "Base layer, default stacking context"
+    },
+    "dropdown": {
+      "value": "1000",
+      "type": "number",
+      "description": "Dropdown menus and select options"
+    },
+    "sticky": {
+      "value": "1100",
+      "type": "number",
+      "description": "Sticky headers and navigation"
+    },
+    "fixed": {
+      "value": "1200",
+      "type": "number",
+      "description": "Fixed elements like banners"
+    },
+    "modal-backdrop": {
+      "value": "1300",
+      "type": "number",
+      "description": "Modal backdrop/overlay"
+    },
+    "modal": {
+      "value": "1400",
+      "type": "number",
+      "description": "Modal dialogs"
+    },
+    "popover": {
+      "value": "1500",
+      "type": "number",
+      "description": "Popovers and context menus"
+    },
+    "tooltip": {
+      "value": "1600",
+      "type": "number",
+      "description": "Tooltips"
+    },
+    "notification": {
+      "value": "1700",
+      "type": "number",
+      "description": "Toast notifications and alerts"
+    },
+    "max": {
+      "value": "9999",
+      "type": "number",
+      "description": "Maximum z-index for critical overlays"
+    }
+  }
+}

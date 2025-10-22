@@ -1,0 +1,137 @@
+---
+import WebComponentsLoader from '../components/WebComponentsLoader.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} - SD Design System</title>
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <nav>
+          <h2>Getting Started</h2>
+          <ul>
+            <li><a href="/">Introduction</a></li>
+            <li><a href="/installation">Installation</a></li>
+          </ul>
+
+          <h2>Design Tokens</h2>
+          <ul>
+            <li><a href="/tokens/colors">Colors</a></li>
+            <li><a href="/tokens/typography">Typography</a></li>
+            <li><a href="/tokens/spacing">Spacing</a></li>
+            <li><a href="/tokens/shadows">Shadows</a></li>
+            <li><a href="/tokens/motion">Motion</a></li>
+            <li><a href="/tokens/size">Size</a></li>
+            <li><a href="/tokens/opacity">Opacity</a></li>
+            <li><a href="/tokens/gradients">Gradients</a></li>
+            <li><a href="/tokens/z-index">Z-Index</a></li>
+            <li><a href="/tokens/blur">Blur</a></li>
+            <li><a href="/tokens/breakpoints">Breakpoints</a></li>
+          </ul>
+
+          <h2>Tools</h2>
+          <ul>
+            <li><a href="/tools/color-editor">🎨 Color Editor</a></li>
+          </ul>
+
+          <h2>Components</h2>
+          <ul>
+            <li><a href="/components/button">Button</a></li>
+            <li><a href="/components/input">Input</a></li>
+            <li><a href="/components/card">Card</a></li>
+            <li><a href="/components/badge">Badge</a></li>
+          </ul>
+
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="/examples/react">React</a></li>
+            <li><a href="/examples/vue">Vue</a></li>
+            <li><a href="/examples/svelte">Svelte</a></li>
+            <li><a href="/examples/vanilla">Vanilla JS</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <h1>{title}</h1>
+        <slot />
+      </main>
+    </div>
+
+    <WebComponentsLoader />
+  </body>
+</html>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--sd-color-bg-secondary);
+    padding: var(--sd-spacing-6);
+    border-right: 1px solid var(--sd-color-border-primary);
+  }
+
+  .sidebar nav h2 {
+    font-size: var(--sd-font-size-sm);
+    font-weight: var(--sd-font-weight-semibold);
+    color: var(--sd-color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: var(--sd-spacing-6);
+    margin-bottom: var(--sd-spacing-2);
+  }
+
+  .sidebar nav h2:first-child {
+    margin-top: 0;
+  }
+
+  .sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sidebar nav li {
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .sidebar nav a {
+    display: block;
+    padding: var(--sd-spacing-2);
+    color: var(--sd-color-text-primary);
+    text-decoration: none;
+    border-radius: var(--sd-border-radius-md);
+    transition: background 0.2s;
+  }
+
+  .sidebar nav a:hover {
+    background: var(--sd-color-bg-tertiary);
+  }
+
+  .content {
+    padding: var(--sd-spacing-8);
+    max-width: 1200px;
+  }
+
+  .content h1 {
+    margin-bottom: var(--sd-spacing-6);
+    color: var(--sd-color-text-primary);
+  }
+</style>

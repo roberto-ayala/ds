@@ -1,0 +1,52 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  code?: string;
+  lang?: string;
+  title?: string;
+}
+
+const { code, lang = 'typescript', title } = Astro.props;
+
+// Si no hay código en la prop, obtenerlo del slot
+const slotContent = await Astro.slots.render('default');
+const codeToRender = code || slotContent.trim();
+---
+
+<div class="code-block">
+  {title && <div class="code-title">{title}</div>}
+  <Code code={codeToRender} lang={lang} theme="github-dark" />
+</div>
+
+<style>
+  .code-block {
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+    margin-bottom: var(--sd-spacing-4);
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  .code-title {
+    background: var(--sd-color-bg-tertiary);
+    padding: var(--sd-spacing-2) var(--sd-spacing-4);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+    font-weight: var(--sd-font-weight-semibold);
+    color: var(--sd-color-text-secondary);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+  }
+
+  .code-block :global(pre) {
+    margin: 0 !important;
+    padding: var(--sd-spacing-4) !important;
+    background: #0d1117 !important;
+    overflow-x: auto;
+  }
+
+  .code-block :global(code) {
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+    line-height: 1.6;
+  }
+</style>

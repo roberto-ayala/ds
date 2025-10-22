@@ -1,0 +1,335 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const gradients = [
+  {
+    name: 'Primary',
+    token: '--sd-gradient-primary',
+    value: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+    description: 'Gradiente del color primario'
+  },
+  {
+    name: 'Success',
+    token: '--sd-gradient-success',
+    value: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
+    description: 'Gradiente de éxito'
+  },
+  {
+    name: 'Danger',
+    token: '--sd-gradient-danger',
+    value: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)',
+    description: 'Gradiente de peligro/error'
+  },
+  {
+    name: 'Warning',
+    token: '--sd-gradient-warning',
+    value: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+    description: 'Gradiente de advertencia'
+  },
+  {
+    name: 'Shimmer',
+    token: '--sd-gradient-shimmer',
+    value: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%)',
+    description: 'Efecto shimmer/brillo'
+  },
+  {
+    name: 'Rainbow',
+    token: '--sd-gradient-rainbow',
+    value: 'linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)',
+    description: 'Gradiente arcoíris'
+  },
+  {
+    name: 'Sunset',
+    token: '--sd-gradient-sunset',
+    value: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+    description: 'Gradiente atardecer'
+  },
+  {
+    name: 'Ocean',
+    token: '--sd-gradient-ocean',
+    value: 'linear-gradient(135deg, #2e3192 0%, #1bffff 100%)',
+    description: 'Gradiente océano'
+  },
+  {
+    name: 'Forest',
+    token: '--sd-gradient-forest',
+    value: 'linear-gradient(135deg, #0ba360 0%, #3cba92 100%)',
+    description: 'Gradiente bosque'
+  },
+  {
+    name: 'Radial Glow',
+    token: '--sd-gradient-radial-glow',
+    value: 'radial-gradient(circle at center, rgba(59, 130, 246, 0.3) 0%, transparent 70%)',
+    description: 'Resplandor radial'
+  },
+];
+
+const buttonExample = '.button-gradient {\n  background: var(--sd-gradient-primary);\n  color: white;\n  border: none;\n  padding: 12px 24px;\n  border-radius: 8px;\n}\n\n.button-gradient:hover {\n  background: var(--sd-gradient-success);\n  transition: background 0.3s ease;\n}';
+
+const cardExample = '.card-gradient {\n  background: var(--sd-gradient-sunset);\n  padding: 32px;\n  border-radius: 12px;\n  color: white;\n}';
+
+const textExample = '.gradient-text {\n  background: var(--sd-gradient-rainbow);\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n  background-clip: text;\n  font-size: 48px;\n  font-weight: bold;\n}';
+
+const overlayExample = '.card-with-overlay {\n  position: relative;\n  overflow: hidden;\n}\n\n.card-with-overlay::before {\n  content: "";\n  position: absolute;\n  inset: 0;\n  background: var(--sd-gradient-radial-glow);\n  pointer-events: none;\n}';
+
+const animatedExample = '@keyframes shimmer {\n  0% {\n    transform: translateX(-100%);\n  }\n  100% {\n    transform: translateX(100%);\n  }\n}\n\n.shimmer-effect {\n  position: relative;\n  overflow: hidden;\n}\n\n.shimmer-effect::after {\n  content: "";\n  position: absolute;\n  inset: 0;\n  background: var(--sd-gradient-shimmer);\n  animation: shimmer 2s infinite;\n}';
+---
+
+<DocsLayout title="Gradients">
+  <p class="lead">
+    Gradientes predefinidos para fondos, overlays y efectos visuales.
+  </p>
+
+  <section>
+    <h2>Gradientes Disponibles</h2>
+    <p>Colección de gradientes listos para usar en tu diseño.</p>
+
+    <div class="gradient-grid">
+      {gradients.map(({ name, token, value, description }) => (
+        <div class="gradient-card">
+          <div class="gradient-preview" style={`background: ${value};`}></div>
+          <div class="gradient-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <p class="description">{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Botones con Gradiente</h2>
+    <div class="demo-section">
+      <button class="gradient-button primary">Primary</button>
+      <button class="gradient-button success">Success</button>
+      <button class="gradient-button danger">Danger</button>
+      <button class="gradient-button sunset">Sunset</button>
+    </div>
+    <CodeBlock lang="css" code={buttonExample} />
+  </section>
+
+  <section>
+    <h2>Cards con Gradiente</h2>
+    <div class="demo-section">
+      <div class="gradient-card-demo sunset">
+        <h3>Beautiful Gradient Card</h3>
+        <p>Con texto en contraste sobre gradiente.</p>
+      </div>
+    </div>
+    <CodeBlock lang="css" code={cardExample} />
+  </section>
+
+  <section>
+    <h2>Texto con Gradiente</h2>
+    <div class="demo-section">
+      <h2 class="gradient-text">Gradient Text</h2>
+    </div>
+    <CodeBlock lang="css" code={textExample} />
+  </section>
+
+  <section>
+    <h2>Overlay Radial</h2>
+    <div class="demo-section">
+      <div class="overlay-demo">
+        <div class="radial-overlay"></div>
+        <p>Contenido con efecto glow</p>
+      </div>
+    </div>
+    <CodeBlock lang="css" code={overlayExample} />
+  </section>
+
+  <section>
+    <h2>Efecto Shimmer Animado</h2>
+    <div class="demo-section">
+      <div class="shimmer-demo">
+        <div class="shimmer-overlay"></div>
+        <p>Loading...</p>
+      </div>
+    </div>
+    <CodeBlock lang="css" code={animatedExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .gradient-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .gradient-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .gradient-preview {
+    height: 120px;
+    width: 100%;
+  }
+
+  .gradient-info {
+    padding: var(--sd-spacing-3);
+  }
+
+  .gradient-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+    color: var(--sd-color-text-primary);
+  }
+
+  .gradient-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-2);
+  }
+
+  .gradient-info .description {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  .demo-section {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-4);
+    display: flex;
+    gap: var(--sd-spacing-4);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .gradient-button {
+    padding: var(--sd-spacing-3) var(--sd-spacing-6);
+    border: none;
+    border-radius: var(--sd-border-radius-md);
+    color: white;
+    font-weight: var(--sd-font-weight-medium);
+    cursor: pointer;
+    transition: transform var(--sd-motion-duration-fast);
+  }
+
+  .gradient-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .gradient-button.primary {
+    background: var(--sd-gradient-primary);
+  }
+
+  .gradient-button.success {
+    background: var(--sd-gradient-success);
+  }
+
+  .gradient-button.danger {
+    background: var(--sd-gradient-danger);
+  }
+
+  .gradient-button.sunset {
+    background: var(--sd-gradient-sunset);
+  }
+
+  .gradient-card-demo {
+    padding: var(--sd-spacing-6);
+    border-radius: var(--sd-border-radius-lg);
+    color: white;
+    min-width: 300px;
+  }
+
+  .gradient-card-demo.sunset {
+    background: var(--sd-gradient-sunset);
+  }
+
+  .gradient-card-demo h3 {
+    margin: 0 0 var(--sd-spacing-2) 0;
+    font-size: var(--sd-font-size-xl);
+  }
+
+  .gradient-card-demo p {
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .gradient-text {
+    background: var(--sd-gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 48px;
+    font-weight: var(--sd-font-weight-bold);
+    margin: 0;
+  }
+
+  .overlay-demo {
+    position: relative;
+    padding: var(--sd-spacing-8);
+    background: var(--sd-color-bg-primary);
+    border-radius: var(--sd-border-radius-lg);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .radial-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--sd-gradient-radial-glow);
+    pointer-events: none;
+  }
+
+  .overlay-demo p {
+    position: relative;
+    margin: 0;
+    font-size: var(--sd-font-size-lg);
+    font-weight: var(--sd-font-weight-semibold);
+  }
+
+  .shimmer-demo {
+    position: relative;
+    padding: var(--sd-spacing-8);
+    background: var(--sd-color-bg-tertiary);
+    border-radius: var(--sd-border-radius-lg);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .shimmer-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--sd-gradient-shimmer);
+    animation: shimmer 2s infinite;
+    pointer-events: none;
+  }
+
+  .shimmer-demo p {
+    position: relative;
+    margin: 0;
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+  }
+</style>

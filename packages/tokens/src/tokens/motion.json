@@ -1,0 +1,83 @@
+{
+  "motion": {
+    "duration": {
+      "instant": {
+        "value": "0ms",
+        "type": "time",
+        "description": "Instant transition, no animation"
+      },
+      "fast": {
+        "value": "100ms",
+        "type": "time",
+        "description": "Fast transition for small UI changes"
+      },
+      "normal": {
+        "value": "200ms",
+        "type": "time",
+        "description": "Normal transition duration"
+      },
+      "moderate": {
+        "value": "300ms",
+        "type": "time",
+        "description": "Moderate transition for larger animations"
+      },
+      "slow": {
+        "value": "400ms",
+        "type": "time",
+        "description": "Slow transition for emphasis"
+      },
+      "slower": {
+        "value": "600ms",
+        "type": "time",
+        "description": "Very slow transition for complex animations"
+      },
+      "slowest": {
+        "value": "1000ms",
+        "type": "time",
+        "description": "Slowest transition for dramatic effects"
+      }
+    },
+    "easing": {
+      "linear": {
+        "value": "linear",
+        "type": "cubicBezier",
+        "description": "No easing, constant speed"
+      },
+      "ease": {
+        "value": "ease",
+        "type": "cubicBezier",
+        "description": "Default easing"
+      },
+      "ease-in": {
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "type": "cubicBezier",
+        "description": "Slow start, fast end"
+      },
+      "ease-out": {
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "type": "cubicBezier",
+        "description": "Fast start, slow end (recommended for most)"
+      },
+      "ease-in-out": {
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "type": "cubicBezier",
+        "description": "Slow start and end"
+      },
+      "spring": {
+        "value": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "type": "cubicBezier",
+        "description": "Spring-like bounce effect"
+      },
+      "bounce": {
+        "value": "cubic-bezier(0.68, -0.6, 0.32, 1.6)",
+        "type": "cubicBezier",
+        "description": "Pronounced bounce effect"
+      },
+      "smooth": {
+        "value": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "type": "cubicBezier",
+        "description": "Very smooth transition"
+      }
+    }
+  }
+}

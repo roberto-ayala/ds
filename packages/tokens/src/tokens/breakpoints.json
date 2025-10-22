@@ -1,0 +1,39 @@
+{
+  "breakpoint": {
+    "xs": {
+      "value": "320px",
+      "type": "dimension",
+      "description": "Extra small devices (mobile phones)"
+    },
+    "sm": {
+      "value": "640px",
+      "type": "dimension",
+      "description": "Small devices (large phones)"
+    },
+    "md": {
+      "value": "768px",
+      "type": "dimension",
+      "description": "Medium devices (tablets)"
+    },
+    "lg": {
+      "value": "1024px",
+      "type": "dimension",
+      "description": "Large devices (laptops)"
+    },
+    "xl": {
+      "value": "1280px",
+      "type": "dimension",
+      "description": "Extra large devices (desktops)"
+    },
+    "2xl": {
+      "value": "1536px",
+      "type": "dimension",
+      "description": "2X large devices (large desktops)"
+    },
+    "3xl": {
+      "value": "1920px",
+      "type": "dimension",
+      "description": "3X large devices (ultra-wide screens)"
+    }
+  }
+}

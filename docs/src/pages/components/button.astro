@@ -1,0 +1,461 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ButtonReactExample from '../../components/ButtonReactExample.jsx';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const variantsCode = '<sd-button variant="primary">Primary</sd-button>\n<sd-button variant="secondary">Secondary</sd-button>\n<sd-button variant="success">Success</sd-button>\n<sd-button variant="danger">Danger</sd-button>\n<sd-button variant="warning">Warning</sd-button>\n<sd-button variant="ghost">Ghost</sd-button>\n<sd-button variant="outline">Outline</sd-button>\n<sd-button variant="link">Link</sd-button>\n<sd-button variant="gradient">Gradient</sd-button>';
+
+const sizesCode = '<sd-button size="sm">Small</sd-button>\n<sd-button size="md">Medium</sd-button>\n<sd-button size="lg">Large</sd-button>\n<sd-button size="xl">Extra Large</sd-button>';
+
+const shapesCode = '<sd-button shape="rounded">Rounded</sd-button>\n<sd-button shape="square">Square</sd-button>\n<sd-button shape="pill">Pill</sd-button>';
+
+const statesCode = '<sd-button>Normal</sd-button>\n<sd-button disabled>Disabled</sd-button>\n<sd-button loading>Loading</sd-button>';
+
+const fullWidthCode = '<sd-button full-width>Full Width Button</sd-button>\n<sd-button full-width variant="outline">Full Width Outline</sd-button>';
+
+const iconOnlyCode = '<sd-button icon-only size="sm" title="Edit">✏️</sd-button>\n<sd-button icon-only size="md" title="Delete">🗑️</sd-button>\n<sd-button icon-only size="lg" title="Settings">⚙️</sd-button>\n<sd-button icon-only size="xl" title="Heart">❤️</sd-button>';
+
+const combinationsCode = '<!-- Gradient + Pill + Large -->\n<sd-button variant="gradient" shape="pill" size="lg">\n  🚀 Get Started\n</sd-button>\n\n<!-- Success + Square + Small -->\n<sd-button variant="success" shape="square" size="sm">\n  ✓ Save\n</sd-button>\n\n<!-- Danger + Pill -->\n<sd-button variant="danger" shape="pill">\n  × Delete Account\n</sd-button>\n\n<!-- Outline + Loading -->\n<sd-button variant="outline" loading>\n  Processing...\n</sd-button>';
+
+const withIconsCode = '<sd-button variant="primary">\n  ✉️ Send Email\n</sd-button>\n\n<sd-button variant="success">\n  ✓ Confirm\n</sd-button>\n\n<sd-button variant="danger">\n  🗑️ Delete\n</sd-button>\n\n<sd-button variant="outline">\n  📥 Download\n</sd-button>';
+
+const reactCode = "import { Button } from '@sd/react';\n\nfunction App() {\n  return (\n    <>\n      <Button variant=\"primary\">Click me</Button>\n      <Button variant=\"gradient\" shape=\"pill\" size=\"lg\">\n        Get Started\n      </Button>\n      <Button variant=\"outline\" loading>\n        Processing...\n      </Button>\n    </>\n  );\n}";
+
+const eventsCode = "// Web Component\nconst button = document.querySelector('sd-button');\nbutton.addEventListener('sd-click', (e) => {\n  console.log('Button clicked!', e.detail);\n});\n\n// React\n<Button \n  variant=\"primary\"\n  onClick={() => console.log('Clicked!')}\n>\n  Click me\n</Button>";
+---
+
+<DocsLayout title="Button">
+  <p class="description">
+    Botón interactivo con múltiples variantes, tamaños y estados. Usa todos los design tokens para máxima personalización.
+  </p>
+
+  <section>
+    <h2>Variantes</h2>
+    <p>9 variantes visuales para diferentes contextos y acciones.</p>
+    <div class="demo">
+      <sd-button variant="primary">Primary</sd-button>
+      <sd-button variant="secondary">Secondary</sd-button>
+      <sd-button variant="success">Success</sd-button>
+      <sd-button variant="danger">Danger</sd-button>
+      <sd-button variant="warning">Warning</sd-button>
+      <sd-button variant="ghost">Ghost</sd-button>
+      <sd-button variant="outline">Outline</sd-button>
+      <sd-button variant="link">Link</sd-button>
+      <sd-button variant="gradient">Gradient</sd-button>
+    </div>
+    <CodeBlock lang="html" code={variantsCode} />
+  </section>
+
+  <section>
+    <h2>Tamaños</h2>
+    <p>4 tamaños que usan los tokens <code>--sd-size-button-height-*</code></p>
+    <div class="demo">
+      <sd-button size="sm">Small</sd-button>
+      <sd-button size="md">Medium</sd-button>
+      <sd-button size="lg">Large</sd-button>
+      <sd-button size="xl">Extra Large</sd-button>
+    </div>
+    <CodeBlock lang="html" code={sizesCode} />
+  </section>
+
+  <section>
+    <h2>Formas</h2>
+    <p>Diferentes border-radius usando <code>--sd-border-radius-*</code></p>
+    <div class="demo">
+      <sd-button shape="rounded">Rounded</sd-button>
+      <sd-button shape="square">Square</sd-button>
+      <sd-button shape="pill">Pill</sd-button>
+    </div>
+    <CodeBlock lang="html" code={shapesCode} />
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <p>Estados con opacidad usando <code>--sd-opacity-disabled</code></p>
+    <div class="demo">
+      <sd-button>Normal</sd-button>
+      <sd-button disabled>Disabled</sd-button>
+      <sd-button loading>Loading</sd-button>
+    </div>
+    <CodeBlock lang="html" code={statesCode} />
+  </section>
+
+  <section>
+    <h2>Ancho Completo</h2>
+    <div class="demo-column">
+      <sd-button full-width>Full Width Button</sd-button>
+      <sd-button full-width variant="outline">Full Width Outline</sd-button>
+    </div>
+    <CodeBlock lang="html" code={fullWidthCode} />
+  </section>
+
+  <section>
+    <h2>Solo Icono</h2>
+    <p>Botones cuadrados perfectos para iconos</p>
+    <div class="demo">
+      <sd-button icon-only size="sm" title="Edit">✏️</sd-button>
+      <sd-button icon-only size="md" title="Delete">🗑️</sd-button>
+      <sd-button icon-only size="lg" title="Settings">⚙️</sd-button>
+      <sd-button icon-only size="xl" title="Heart">❤️</sd-button>
+    </div>
+    <CodeBlock lang="html" code={iconOnlyCode} />
+  </section>
+
+  <section>
+    <h2>Con Iconos</h2>
+    <p>Combina texto e iconos para mejor UX</p>
+    <div class="demo">
+      <sd-button variant="primary">
+        ✉️ Send Email
+      </sd-button>
+      <sd-button variant="success">
+        ✓ Confirm
+      </sd-button>
+      <sd-button variant="danger">
+        🗑️ Delete
+      </sd-button>
+      <sd-button variant="outline">
+        📥 Download
+      </sd-button>
+    </div>
+    <CodeBlock lang="html" code={withIconsCode} />
+  </section>
+
+  <section>
+    <h2>Combinaciones</h2>
+    <p>Mezcla variantes, formas y tamaños para crear botones únicos</p>
+    <div class="demo">
+      <sd-button variant="gradient" shape="pill" size="lg">
+        🚀 Get Started
+      </sd-button>
+      <sd-button variant="success" shape="square" size="sm">
+        ✓ Save
+      </sd-button>
+      <sd-button variant="danger" shape="pill">
+        × Delete Account
+      </sd-button>
+      <sd-button variant="outline" loading>
+        Processing...
+      </sd-button>
+    </div>
+    <CodeBlock lang="html" code={combinationsCode} />
+  </section>
+
+  <section>
+    <h2>Uso en React</h2>
+    <div class="demo">
+      <ButtonReactExample client:load />
+    </div>
+    <CodeBlock lang="tsx" title="App.tsx" code={reactCode} />
+  </section>
+
+  <section>
+    <h2>Tokens Utilizados</h2>
+    <div class="token-showcase">
+      <div class="token-group">
+        <h3>Colors</h3>
+        <ul>
+          <li><code>--sd-color-primary</code></li>
+          <li><code>--sd-color-success</code></li>
+          <li><code>--sd-color-danger</code></li>
+          <li><code>--sd-color-warning</code></li>
+        </ul>
+      </div>
+      <div class="token-group">
+        <h3>Motion</h3>
+        <ul>
+          <li><code>--sd-motion-duration-fast</code></li>
+          <li><code>--sd-motion-duration-slower</code></li>
+          <li><code>--sd-motion-easing-ease-out</code></li>
+        </ul>
+      </div>
+      <div class="token-group">
+        <h3>Size</h3>
+        <ul>
+          <li><code>--sd-size-button-height-sm</code></li>
+          <li><code>--sd-size-button-height-md</code></li>
+          <li><code>--sd-size-button-height-lg</code></li>
+          <li><code>--sd-size-button-height-xl</code></li>
+        </ul>
+      </div>
+      <div class="token-group">
+        <h3>Opacity</h3>
+        <ul>
+          <li><code>--sd-opacity-disabled</code></li>
+          <li><code>--sd-opacity-hover</code></li>
+          <li><code>--sd-opacity-30</code></li>
+        </ul>
+      </div>
+      <div class="token-group">
+        <h3>Focus</h3>
+        <ul>
+          <li><code>--sd-focus-outline-width</code></li>
+          <li><code>--sd-focus-outline-color</code></li>
+          <li><code>--sd-focus-outline-offset</code></li>
+        </ul>
+      </div>
+      <div class="token-group">
+        <h3>Gradient</h3>
+        <ul>
+          <li><code>--sd-gradient-primary</code></li>
+        </ul>
+      </div>
+      <div class="token-group">
+        <h3>Shadows</h3>
+        <ul>
+          <li><code>--sd-shadow-sm</code></li>
+          <li><code>--sd-shadow-md</code></li>
+          <li><code>--sd-shadow-lg</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>API</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Prop</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>variant</code></td>
+          <td><code>'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'ghost' | 'outline' | 'link' | 'gradient'</code></td>
+          <td><code>'primary'</code></td>
+          <td>Estilo visual del botón</td>
+        </tr>
+        <tr>
+          <td><code>size</code></td>
+          <td><code>'sm' | 'md' | 'lg' | 'xl'</code></td>
+          <td><code>'md'</code></td>
+          <td>Tamaño del botón</td>
+        </tr>
+        <tr>
+          <td><code>shape</code></td>
+          <td><code>'rounded' | 'square' | 'pill'</code></td>
+          <td><code>'rounded'</code></td>
+          <td>Forma del border-radius</td>
+        </tr>
+        <tr>
+          <td><code>disabled</code></td>
+          <td><code>boolean</code></td>
+          <td><code>false</code></td>
+          <td>Deshabilita el botón</td>
+        </tr>
+        <tr>
+          <td><code>loading</code></td>
+          <td><code>boolean</code></td>
+          <td><code>false</code></td>
+          <td>Muestra estado de carga con spinner</td>
+        </tr>
+        <tr>
+          <td><code>full-width</code></td>
+          <td><code>boolean</code></td>
+          <td><code>false</code></td>
+          <td>Expande el botón al 100% del ancho</td>
+        </tr>
+        <tr>
+          <td><code>icon-only</code></td>
+          <td><code>boolean</code></td>
+          <td><code>false</code></td>
+          <td>Botón cuadrado para solo iconos</td>
+        </tr>
+        <tr>
+          <td><code>type</code></td>
+          <td><code>'button' | 'submit' | 'reset'</code></td>
+          <td><code>'button'</code></td>
+          <td>Tipo HTML del botón</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Eventos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Detail</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>sd-click</code></td>
+          <td><code>originalEvent</code></td>
+          <td>Se dispara cuando se hace click en el botón (no se dispara si está disabled o loading)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <CodeBlock lang="javascript" title="Eventos" code={eventsCode} />
+  </section>
+
+  <section>
+    <h2>Accesibilidad</h2>
+    <ul class="accessibility-list">
+      <li>✅ Usa <code>:focus-visible</code> con tokens de focus</li>
+      <li>✅ Estados disabled correctamente marcados</li>
+      <li>✅ Loading state previene clicks</li>
+      <li>✅ Outline visible en navegación por teclado</li>
+      <li>✅ Usa atributo <code>title</code> para botones icon-only</li>
+      <li>✅ Transiciones usan motion tokens optimizados</li>
+    </ul>
+  </section>
+</DocsLayout>
+
+<style>
+  .description {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-6);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-12);
+  }
+
+  section h2 {
+    margin-bottom: var(--sd-spacing-2);
+    color: var(--sd-color-text-primary);
+  }
+
+  section > p {
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-4);
+  }
+
+  .demo {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-lg);
+    display: flex;
+    gap: var(--sd-spacing-3);
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: var(--sd-spacing-4);
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  .demo-column {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-3);
+    margin-bottom: var(--sd-spacing-4);
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  .token-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .token-group {
+    background: var(--sd-color-bg-secondary);
+    padding: var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  .token-group h3 {
+    font-size: var(--sd-font-size-sm);
+    font-weight: var(--sd-font-weight-semibold);
+    color: var(--sd-color-text-primary);
+    margin-bottom: var(--sd-spacing-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .token-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .token-group li {
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .token-group code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--sd-spacing-4);
+    background: var(--sd-color-bg-primary);
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  th, td {
+    text-align: left;
+    padding: var(--sd-spacing-3);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  th {
+    font-weight: var(--sd-font-weight-semibold);
+    color: var(--sd-color-text-primary);
+    background: var(--sd-color-bg-secondary);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  td {
+    color: var(--sd-color-text-secondary);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  td code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+  }
+
+  .accessibility-list {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .accessibility-list li {
+    padding: var(--sd-spacing-2) 0;
+    color: var(--sd-color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--sd-spacing-2);
+  }
+
+  .accessibility-list code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-xs);
+  }
+</style>

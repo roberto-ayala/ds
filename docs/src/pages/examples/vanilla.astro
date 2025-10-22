@@ -1,0 +1,58 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const vanillaExample = '<sd-button id="counter-btn">Click me: 0</sd-button>\n\n<script type="module">\n  import \'@sd/core\';\n\n  let count = 0;\n  const btn = document.getElementById(\'counter-btn\');\n\n  btn.addEventListener(\'sd-click\', () => {\n    count++;\n    btn.textContent = \'Click me: \' + count;\n  });\n</script>';
+---
+
+<DocsLayout title="Vanilla JS Examples">
+  <p class="lead">
+    Ejemplos de uso del design system con JavaScript vanilla (Web Components nativos).
+  </p>
+
+  <section>
+    <h2>Ejemplo Interactivo</h2>
+    <div class="demo">
+      <sd-button id="counter-btn" variant="primary">Click me: 0</sd-button>
+    </div>
+
+    <CodeBlock lang="html" title="index.html" code={vanillaExample} />
+  </section>
+
+  <section>
+    <h2>🚧 Más ejemplos próximamente</h2>
+    <p>Formularios, modales, y más componentes.</p>
+  </section>
+</DocsLayout>
+
+<script>
+  let count = 0;
+  const btn = document.getElementById('counter-btn');
+
+
+  if (btn) {
+    btn.addEventListener('sd-click', () => {
+      count++;
+      btn.textContent = `Click me: ${count}`;
+    });
+  }
+</script>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .demo {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-4);
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Card">
+  <p class="description">
+    Contenedor para agrupar contenido relacionado.
+  </p>
+
+  <section>
+    <h2>Variantes</h2>
+    <div class="demo">
+      <sd-card variant="elevated">
+        <div slot="header"><h3>Elevated Card</h3></div>
+        <p>Contenido de la card con elevación.</p>
+        <div slot="footer">Footer content</div>
+      </sd-card>
+
+      <sd-card variant="outlined">
+        <div slot="header"><h3>Outlined Card</h3></div>
+        <p>Contenido de la card con borde.</p>
+      </sd-card>
+
+      <sd-card variant="flat">
+        <div slot="header"><h3>Flat Card</h3></div>
+        <p>Contenido de la card plana.</p>
+      </sd-card>
+    </div>
+  </section>
+
+  <section>
+    <h2>📚 Documentación completa</h2>
+    <p>Esta página está en construcción. Documenta siguiendo el patrón de Button.</p>
+  </section>
+</DocsLayout>
+
+<style>
+  .description {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-6);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--sd-spacing-4);
+  }
+</style>

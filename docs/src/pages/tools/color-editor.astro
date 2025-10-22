@@ -1,0 +1,700 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Color Editor">
+  <div class="intro">
+    <p class="lead">
+      Editor visual de colores con color pickers nativos. Edita y exporta tus design tokens de forma visual.
+    </p>
+
+    <div class="alert-info">
+      <strong>💡 Cómo usar:</strong>
+      <ol style="margin-top: 0.5rem; margin-left: 1.5rem;">
+        <li>Haz click en "📁 Cargar colors.json"</li>
+        <li>Selecciona <code>packages/tokens/src/tokens/colors.json</code></li>
+        <li>Edita colores usando los color pickers</li>
+        <li>Descarga el JSON y reemplaza el archivo original</li>
+        <li>Ejecuta <code>pnpm build</code> para compilar</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="color-editor-app"></div>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-6);
+  }
+
+  .intro {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 4px solid var(--sd-color-primary);
+    padding: var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-6);
+  }
+
+  .alert-info code {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: var(--sd-font-family-mono);
+    font-size: 0.9em;
+  }
+
+  /* Estilos del editor de colores */
+  :global(#color-editor-app) {
+    width: 100%;
+  }
+
+  :global(.color-editor-container) {
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-lg);
+    padding: var(--sd-spacing-6);
+  }
+
+  :global(.editor-actions) {
+    display: flex;
+    gap: var(--sd-spacing-3);
+    margin-bottom: var(--sd-spacing-6);
+    flex-wrap: wrap;
+  }
+
+  :global(.editor-btn) {
+    background: var(--sd-color-primary);
+    color: white;
+    border: none;
+    padding: var(--sd-spacing-3) var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    cursor: pointer;
+    font-size: var(--sd-font-size-sm);
+    font-weight: var(--sd-font-weight-medium);
+    transition: all 0.2s;
+  }
+
+  :global(.editor-btn:hover) {
+    background: var(--sd-color-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--sd-shadow-md);
+  }
+
+  :global(.editor-btn:active) {
+    transform: translateY(0);
+  }
+
+  :global(.editor-btn.secondary) {
+    background: var(--sd-color-bg-tertiary);
+    color: var(--sd-color-text-primary);
+  }
+
+  :global(.editor-btn.secondary:hover) {
+    background: var(--sd-color-border-primary);
+  }
+
+  :global(.editor-stats) {
+    display: flex;
+    gap: var(--sd-spacing-6);
+    justify-content: center;
+    margin: var(--sd-spacing-6) 0;
+    flex-wrap: wrap;
+  }
+
+  :global(.editor-stat) {
+    background: var(--sd-color-bg-tertiary);
+    padding: var(--sd-spacing-4) var(--sd-spacing-6);
+    border-radius: var(--sd-border-radius-md);
+    text-align: center;
+  }
+
+  :global(.editor-stat-value) {
+    font-size: var(--sd-font-size-3xl);
+    font-weight: var(--sd-font-weight-bold);
+    color: var(--sd-color-primary);
+  }
+
+  :global(.editor-stat-label) {
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: var(--sd-spacing-1);
+  }
+
+  :global(.editor-color-groups) {
+    display: grid;
+    gap: var(--sd-spacing-6);
+  }
+
+  :global(.editor-color-group) {
+    background: var(--sd-color-bg-primary);
+    border-radius: var(--sd-border-radius-lg);
+    padding: var(--sd-spacing-5);
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  :global(.editor-group-header) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sd-spacing-4);
+  }
+
+  :global(.editor-group-name) {
+    font-size: var(--sd-font-size-xl);
+    font-weight: var(--sd-font-weight-semibold);
+    text-transform: capitalize;
+    color: var(--sd-color-text-primary);
+  }
+
+  :global(.editor-colors-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sd-spacing-4);
+  }
+
+  :global(.editor-color-item) {
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    padding: var(--sd-spacing-4);
+    transition: all 0.2s;
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  :global(.editor-color-item:hover) {
+    transform: translateY(-4px);
+    box-shadow: var(--sd-shadow-lg);
+  }
+
+  :global(.editor-color-preview) {
+    width: 100%;
+    height: 80px;
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-3);
+    border: 2px solid var(--sd-color-border-primary);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  :global(.editor-color-preview:hover) {
+    border-color: var(--sd-color-primary);
+  }
+
+  :global(.editor-color-label) {
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-2);
+    font-weight: var(--sd-font-weight-medium);
+  }
+
+  :global(.editor-color-input-wrapper) {
+    display: flex;
+    gap: var(--sd-spacing-2);
+    align-items: center;
+  }
+
+  :global(.editor-color-input-wrapper input[type="color"]) {
+    width: 50px;
+    height: 40px;
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    cursor: pointer;
+    background: transparent;
+  }
+
+  :global(.editor-color-input-wrapper input[type="text"]) {
+    flex: 1;
+    background: var(--sd-color-bg-primary);
+    border: 1px solid var(--sd-color-border-primary);
+    color: var(--sd-color-text-primary);
+    padding: var(--sd-spacing-2) var(--sd-spacing-3);
+    border-radius: var(--sd-border-radius-md);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  :global(.editor-color-input-wrapper input[type="text"]:focus) {
+    outline: none;
+    border-color: var(--sd-color-primary);
+  }
+
+  :global(.editor-export-section) {
+    margin-top: var(--sd-spacing-8);
+    background: var(--sd-color-bg-primary);
+    border-radius: var(--sd-border-radius-lg);
+    padding: var(--sd-spacing-5);
+    border: 1px solid var(--sd-color-border-primary);
+  }
+
+  :global(.editor-export-title) {
+    font-size: var(--sd-font-size-lg);
+    margin-bottom: var(--sd-spacing-4);
+    font-weight: var(--sd-font-weight-semibold);
+    color: var(--sd-color-text-primary);
+  }
+
+  :global(.editor-export-section textarea) {
+    width: 100%;
+    height: 200px;
+    background: var(--sd-color-bg-secondary);
+    border: 1px solid var(--sd-color-border-primary);
+    color: var(--sd-color-text-primary);
+    padding: var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+    resize: vertical;
+  }
+
+  :global(.editor-export-section textarea:focus) {
+    outline: none;
+    border-color: var(--sd-color-primary);
+  }
+
+  :global(.editor-export-actions) {
+    margin-top: var(--sd-spacing-4);
+    display: flex;
+    gap: var(--sd-spacing-3);
+  }
+
+  :global(.editor-notification) {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: var(--sd-color-success);
+    color: white;
+    padding: var(--sd-spacing-4) var(--sd-spacing-5);
+    border-radius: var(--sd-border-radius-md);
+    box-shadow: var(--sd-shadow-lg);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  :global(.editor-notification.show) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  // Color Editor Logic
+  interface ColorValue {
+    value: string;
+  }
+
+  interface ColorGroup {
+    [shade: string]: ColorValue;
+  }
+
+  interface ColorsData {
+    color: {
+      [groupName: string]: ColorGroup | ColorValue;
+    };
+  }
+
+  let colorsData: ColorsData = {
+    color: {}
+  };
+
+  // Default colors
+  const defaultColors: ColorsData = {
+    color: {
+      gray: {
+        "50": { value: "#fafafa" },
+        "100": { value: "#f5f5f5" },
+        "200": { value: "#e5e5e5" },
+        "300": { value: "#d4d4d4" },
+        "400": { value: "#a3a3a3" },
+        "500": { value: "#737373" },
+        "600": { value: "#525252" },
+        "700": { value: "#404040" },
+        "800": { value: "#262626" },
+        "900": { value: "#171717" },
+        "950": { value: "#0a0a0a" }
+      },
+      blue: {
+        "50": { value: "#eff6ff" },
+        "100": { value: "#dbeafe" },
+        "200": { value: "#bfdbfe" },
+        "300": { value: "#93c5fd" },
+        "400": { value: "#60a5fa" },
+        "500": { value: "#3b82f6" },
+        "600": { value: "#2563eb" },
+        "700": { value: "#1d4ed8" },
+        "800": { value: "#1e40af" },
+        "900": { value: "#1e3a8a" },
+        "950": { value: "#172554" }
+      },
+      red: {
+        "50": { value: "#fef2f2" },
+        "100": { value: "#fee2e2" },
+        "200": { value: "#fecaca" },
+        "300": { value: "#fca5a5" },
+        "400": { value: "#f87171" },
+        "500": { value: "#ef4444" },
+        "600": { value: "#dc2626" },
+        "700": { value: "#b91c1c" },
+        "800": { value: "#991b1b" },
+        "900": { value: "#7f1d1d" },
+        "950": { value: "#450a0a" }
+      },
+      green: {
+        "50": { value: "#f0fdf4" },
+        "100": { value: "#dcfce7" },
+        "200": { value: "#bbf7d0" },
+        "300": { value: "#86efac" },
+        "400": { value: "#4ade80" },
+        "500": { value: "#22c55e" },
+        "600": { value: "#16a34a" },
+        "700": { value: "#15803d" },
+        "800": { value: "#166534" },
+        "900": { value: "#14532d" },
+        "950": { value: "#052e16" }
+      },
+      yellow: {
+        "50": { value: "#fefce8" },
+        "100": { value: "#fef9c3" },
+        "200": { value: "#fef08a" },
+        "300": { value: "#fde047" },
+        "400": { value: "#facc15" },
+        "500": { value: "#eab308" },
+        "600": { value: "#ca8a04" },
+        "700": { value: "#a16207" },
+        "800": { value: "#854d0e" },
+        "900": { value: "#713f12" },
+        "950": { value: "#422006" }
+      },
+      white: { value: "#ffffff" },
+      black: { value: "#000000" },
+      transparent: { value: "transparent" }
+    }
+  };
+
+  function init(): void {
+    colorsData = JSON.parse(JSON.stringify(defaultColors));
+    renderEditor();
+    updateStats();
+  }
+
+  function renderEditor(): void {
+    const app = document.getElementById('color-editor-app');
+    if (!app) return;
+
+    app.innerHTML = `
+      <div class="color-editor-container">
+        <div class="editor-stats" id="stats">
+          <div class="editor-stat">
+            <div class="editor-stat-value" id="colorCount">0</div>
+            <div class="editor-stat-label">Colores</div>
+          </div>
+          <div class="editor-stat">
+            <div class="editor-stat-value" id="groupCount">0</div>
+            <div class="editor-stat-label">Grupos</div>
+          </div>
+        </div>
+
+        <div class="editor-actions">
+          <button class="editor-btn" data-action="load">📁 Cargar colors.json</button>
+          <button class="editor-btn" data-action="download">💾 Descargar JSON</button>
+          <button class="editor-btn" data-action="copy">📋 Copiar</button>
+          <button class="editor-btn secondary" data-action="reset">🔄 Resetear</button>
+        </div>
+
+        <div class="editor-color-groups" id="colorGroups"></div>
+
+        <div class="editor-export-section">
+          <div class="editor-export-title">📄 JSON Exportado</div>
+          <textarea id="jsonOutput" readonly placeholder="El JSON exportado aparecerá aquí..."></textarea>
+          <div class="editor-export-actions">
+            <button class="editor-btn" data-action="download-json">⬇️ Descargar colors.json</button>
+            <button class="editor-btn secondary" data-action="copy-json">📋 Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <input type="file" id="fileInput" accept=".json" style="display: none;">
+      <div class="editor-notification" id="notification">✓ Copiado</div>
+    `;
+
+    // Attach event listeners
+    attachEventListeners();
+    renderColors();
+    exportToJSON();
+  }
+
+  function attachEventListeners(): void {
+    // Button actions
+    document.querySelectorAll('[data-action]').forEach(button => {
+      button.addEventListener('click', (e) => {
+        const action = (e.target as HTMLElement).getAttribute('data-action');
+        switch (action) {
+          case 'load':
+            loadFromFile();
+            break;
+          case 'download':
+          case 'download-json':
+            downloadJSON();
+            break;
+          case 'copy':
+          case 'copy-json':
+            copyToClipboard();
+            break;
+          case 'reset':
+            resetColors();
+            break;
+        }
+      });
+    });
+
+    // File input
+    const fileInput = document.getElementById('fileInput');
+    if (fileInput) {
+      fileInput.addEventListener('change', handleFileLoad);
+    }
+  }
+
+  function renderColors(): void {
+    const container = document.getElementById('colorGroups');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    for (const [groupName, groupColors] of Object.entries(colorsData.color)) {
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'editor-color-group';
+
+      const header = document.createElement('div');
+      header.className = 'editor-group-header';
+      header.innerHTML = `<span class="editor-group-name">${groupName}</span>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'editor-colors-grid';
+
+      if (typeof groupColors === 'object' && 'value' in groupColors) {
+        grid.appendChild(createColorItem(groupName, null, groupColors.value as string));
+      } else {
+        for (const [shade, data] of Object.entries(groupColors)) {
+          if ('value' in data) {
+            grid.appendChild(createColorItem(groupName, shade, data.value));
+          }
+        }
+      }
+
+      groupDiv.appendChild(header);
+      groupDiv.appendChild(grid);
+      container.appendChild(groupDiv);
+    }
+
+    updateStats();
+  }
+
+  function createColorItem(groupName: string, shade: string | null, colorValue: string): HTMLElement {
+    const item = document.createElement('div');
+    item.className = 'editor-color-item';
+
+    const label = shade ? `${groupName}-${shade}` : groupName;
+    const id = `color-${groupName}-${shade || 'base'}`;
+
+    const preview = document.createElement('div');
+    preview.className = 'editor-color-preview';
+    preview.style.backgroundColor = colorValue;
+    preview.dataset.pickerId = `${id}-picker`;
+
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'editor-color-label';
+    labelDiv.textContent = label;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'editor-color-input-wrapper';
+
+    const colorInput = document.createElement('input');
+    colorInput.type = 'color';
+    colorInput.id = `${id}-picker`;
+    colorInput.value = colorValue === 'transparent' ? '#000000' : colorValue;
+    colorInput.dataset.groupName = groupName;
+    colorInput.dataset.shade = shade || '';
+    colorInput.dataset.textId = `${id}-text`;
+
+    const textInput = document.createElement('input');
+    textInput.type = 'text';
+    textInput.id = `${id}-text`;
+    textInput.value = colorValue;
+    textInput.dataset.groupName = groupName;
+    textInput.dataset.shade = shade || '';
+    textInput.dataset.pickerId = `${id}-picker`;
+
+    // Event listeners
+    preview.addEventListener('click', () => colorInput.click());
+
+    colorInput.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      updateColor(
+        target.dataset.groupName!,
+        target.dataset.shade!,
+        target.value,
+        target.dataset.textId!
+      );
+    });
+
+    textInput.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      updateColorFromText(
+        target.dataset.groupName!,
+        target.dataset.shade!,
+        target.value,
+        target.dataset.pickerId!
+      );
+    });
+
+    wrapper.appendChild(colorInput);
+    wrapper.appendChild(textInput);
+
+    item.appendChild(labelDiv);
+    item.appendChild(preview);
+    item.appendChild(wrapper);
+
+    return item;
+  }
+
+  function updateColor(groupName: string, shade: string, colorValue: string, textInputId: string): void {
+    if (shade && shade !== '') {
+      (colorsData.color[groupName] as ColorGroup)[shade].value = colorValue;
+    } else {
+      (colorsData.color[groupName] as ColorValue).value = colorValue;
+    }
+
+    const textInput = document.getElementById(textInputId) as HTMLInputElement;
+    if (textInput) textInput.value = colorValue;
+    updatePreview(groupName, shade, colorValue);
+    exportToJSON();
+  }
+
+  function updateColorFromText(groupName: string, shade: string, colorValue: string, pickerInputId: string): void {
+    if (shade && shade !== '') {
+      (colorsData.color[groupName] as ColorGroup)[shade].value = colorValue;
+    } else {
+      (colorsData.color[groupName] as ColorValue).value = colorValue;
+    }
+
+    if (colorValue !== 'transparent') {
+      const pickerInput = document.getElementById(pickerInputId) as HTMLInputElement;
+      if (pickerInput) pickerInput.value = colorValue;
+    }
+    updatePreview(groupName, shade, colorValue);
+    exportToJSON();
+  }
+
+  function updatePreview(groupName: string, shade: string, colorValue: string): void {
+    const id = `color-${groupName}-${shade || 'base'}`;
+    const picker = document.getElementById(`${id}-picker`) as HTMLInputElement;
+    if (picker && picker.parentElement) {
+      const preview = picker.parentElement.previousElementSibling as HTMLElement;
+      if (preview) preview.style.backgroundColor = colorValue;
+    }
+  }
+
+  function exportToJSON(): string {
+    const json = JSON.stringify(colorsData, null, 2);
+    const output = document.getElementById('jsonOutput') as HTMLTextAreaElement;
+    if (output) output.value = json;
+    return json;
+  }
+
+  function loadFromFile(): void {
+    const fileInput = document.getElementById('fileInput') as HTMLInputElement;
+    if (fileInput) fileInput.click();
+  }
+
+  function handleFileLoad(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    const file = target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target?.result as string);
+        colorsData = data;
+        renderColors();
+        exportToJSON();
+        showNotification('✓ Archivo cargado exitosamente');
+      } catch (error) {
+        alert(`Error al cargar el archivo: ${(error as Error).message}`);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function downloadJSON(): void {
+    const json = exportToJSON();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'colors.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showNotification('✓ Archivo descargado');
+  }
+
+  function copyToClipboard(): void {
+    const json = exportToJSON();
+    navigator.clipboard.writeText(json).then(() => {
+      showNotification('✓ JSON copiado al portapapeles');
+    });
+  }
+
+  function showNotification(message: string): void {
+    const notification = document.getElementById('notification');
+    if (!notification) return;
+
+    notification.textContent = message;
+    notification.classList.add('show');
+    setTimeout(() => {
+      notification.classList.remove('show');
+    }, 2000);
+  }
+
+  function resetColors(): void {
+    if (confirm('¿Estás seguro de que quieres resetear todos los colores?')) {
+      init();
+      showNotification('✓ Colores reseteados');
+    }
+  }
+
+  function updateStats(): void {
+    let totalColors = 0;
+    let totalGroups = Object.keys(colorsData.color).length;
+
+    for (const groupColors of Object.values(colorsData.color)) {
+      if (typeof groupColors === 'object' && 'value' in groupColors) {
+        totalColors += 1;
+      } else {
+        totalColors += Object.keys(groupColors).length;
+      }
+    }
+
+    const colorCount = document.getElementById('colorCount');
+    const groupCount = document.getElementById('groupCount');
+
+    if (colorCount) colorCount.textContent = String(totalColors);
+    if (groupCount) groupCount.textContent = String(totalGroups);
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>

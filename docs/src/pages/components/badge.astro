@@ -1,0 +1,537 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const basicExample = `<sd-badge variant="primary">Badge</sd-badge>
+<sd-badge variant="success">Active</sd-badge>
+<sd-badge variant="danger">Error</sd-badge>`;
+
+const sizesExample = `<sd-badge size="xs">XS</sd-badge>
+<sd-badge size="sm">Small</sd-badge>
+<sd-badge size="md">Medium</sd-badge>
+<sd-badge size="lg">Large</sd-badge>
+<sd-badge size="xl">XL</sd-badge>`;
+
+const shapesExample = `<sd-badge shape="square">Square</sd-badge>
+<sd-badge shape="rounded">Rounded</sd-badge>
+<sd-badge shape="pill">Pill</sd-badge>`;
+
+const outlinedExample = `<sd-badge variant="primary" outlined>Primary</sd-badge>
+<sd-badge variant="success" outlined>Success</sd-badge>
+<sd-badge variant="danger" outlined>Danger</sd-badge>`;
+
+const dotExample = `<sd-badge variant="success" dot>Online</sd-badge>
+<sd-badge variant="danger" dot>Offline</sd-badge>
+<sd-badge variant="warning" dot>Away</sd-badge>`;
+
+const removableExample = `<sd-badge variant="primary" removable>Removable</sd-badge>
+<sd-badge variant="success" removable>Tag 1</sd-badge>
+<sd-badge variant="info" removable>Tag 2</sd-badge>`;
+
+const reactExample = `import { Badge } from '@sd/react';
+
+function App() {
+  const handleRemove = () => {
+    console.log('Badge removed');
+  };
+
+  return (
+    <>
+      <Badge variant="primary">Primary</Badge>
+      <Badge variant="success" dot>Active</Badge>
+      <Badge
+        variant="info"
+        removable
+        onRemove={handleRemove}
+      >
+        Removable
+      </Badge>
+    </>
+  );
+}`;
+
+const vueExample = `<template>
+  <div>
+    <sd-badge variant="primary">Primary</sd-badge>
+    <sd-badge variant="success" dot>Active</sd-badge>
+    <sd-badge
+      variant="info"
+      removable
+      @sd-remove="handleRemove"
+    >
+      Removable
+    </sd-badge>
+  </div>
+</template>
+
+<script setup>
+const handleRemove = () => {
+  console.log('Badge removed');
+};
+</script>`;
+---
+
+<DocsLayout title="Badge">
+  <p class="lead">
+    Etiquetas compactas para estados, categorías, contadores y notificaciones.
+  </p>
+
+  <section>
+    <h2>Variantes</h2>
+    <p>9 variantes de color para diferentes contextos.</p>
+    <div class="demo">
+      <sd-badge variant="primary">Primary</sd-badge>
+      <sd-badge variant="secondary">Secondary</sd-badge>
+      <sd-badge variant="success">Success</sd-badge>
+      <sd-badge variant="danger">Danger</sd-badge>
+      <sd-badge variant="warning">Warning</sd-badge>
+      <sd-badge variant="info">Info</sd-badge>
+      <sd-badge variant="gradient">Gradient</sd-badge>
+      <sd-badge variant="outline">Outline</sd-badge>
+      <sd-badge variant="ghost">Ghost</sd-badge>
+    </div>
+    <CodeBlock lang="html" code={basicExample} />
+  </section>
+
+  <section>
+    <h2>Tamaños</h2>
+    <p>5 tamaños desde XS hasta XL.</p>
+    <div class="demo">
+      <sd-badge size="xs">Extra Small</sd-badge>
+      <sd-badge size="sm">Small</sd-badge>
+      <sd-badge size="md">Medium</sd-badge>
+      <sd-badge size="lg">Large</sd-badge>
+      <sd-badge size="xl">Extra Large</sd-badge>
+    </div>
+    <CodeBlock lang="html" code={sizesExample} />
+  </section>
+
+  <section>
+    <h2>Formas</h2>
+    <p>3 estilos de bordes diferentes.</p>
+    <div class="demo">
+      <sd-badge shape="square" variant="primary">Square</sd-badge>
+      <sd-badge shape="rounded" variant="success">Rounded</sd-badge>
+      <sd-badge shape="pill" variant="info">Pill</sd-badge>
+    </div>
+    <CodeBlock lang="html" code={shapesExample} />
+  </section>
+
+  <section>
+    <h2>Outlined (Borde)</h2>
+    <p>Variante con solo borde usando el modificador <code>outlined</code>.</p>
+    <div class="demo">
+      <sd-badge variant="primary" outlined>Primary</sd-badge>
+      <sd-badge variant="secondary" outlined>Secondary</sd-badge>
+      <sd-badge variant="success" outlined>Success</sd-badge>
+      <sd-badge variant="danger" outlined>Danger</sd-badge>
+      <sd-badge variant="warning" outlined>Warning</sd-badge>
+      <sd-badge variant="info" outlined>Info</sd-badge>
+    </div>
+    <CodeBlock lang="html" code={outlinedExample} />
+  </section>
+
+  <section>
+    <h2>Con Indicador Dot</h2>
+    <p>Agrega un punto indicador para estados online/offline.</p>
+    <div class="demo">
+      <sd-badge variant="success" dot>Online</sd-badge>
+      <sd-badge variant="danger" dot>Offline</sd-badge>
+      <sd-badge variant="warning" dot>Away</sd-badge>
+      <sd-badge variant="info" dot>Busy</sd-badge>
+    </div>
+    <CodeBlock lang="html" code={dotExample} />
+  </section>
+
+  <section>
+    <h2>Removable (Eliminable)</h2>
+    <p>Badge con botón de cierre que dispara evento <code>sd-remove</code>.</p>
+    <div class="demo">
+      <sd-badge variant="primary" removable>JavaScript</sd-badge>
+      <sd-badge variant="success" removable>React</sd-badge>
+      <sd-badge variant="info" removable>TypeScript</sd-badge>
+      <sd-badge variant="secondary" removable>Vue</sd-badge>
+    </div>
+    <CodeBlock lang="html" code={removableExample} />
+  </section>
+
+  <section>
+    <h2>Combinaciones</h2>
+    <p>Ejemplos combinando diferentes propiedades.</p>
+    <div class="demo">
+      <sd-badge variant="primary" size="lg" shape="pill">Large Pill</sd-badge>
+      <sd-badge variant="success" size="sm" dot outlined>Small Outlined</sd-badge>
+      <sd-badge variant="gradient" size="xl" shape="rounded">XL Gradient</sd-badge>
+      <sd-badge variant="danger" size="md" removable shape="square">Removable</sd-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2>Casos de Uso</h2>
+
+    <h3>Estados de Usuario</h3>
+    <div class="demo">
+      <div class="use-case">
+        <span class="avatar">JD</span>
+        <sd-badge variant="success" dot size="sm">John Doe</sd-badge>
+      </div>
+      <div class="use-case">
+        <span class="avatar">AS</span>
+        <sd-badge variant="danger" dot size="sm">Anna Smith</sd-badge>
+      </div>
+      <div class="use-case">
+        <span class="avatar">MB</span>
+        <sd-badge variant="warning" dot size="sm">Mike Brown</sd-badge>
+      </div>
+    </div>
+
+    <h3>Contadores</h3>
+    <div class="demo">
+      <div class="counter-example">
+        Inbox <sd-badge variant="danger" size="sm" shape="pill">12</sd-badge>
+      </div>
+      <div class="counter-example">
+        Notifications <sd-badge variant="info" size="sm" shape="pill">5</sd-badge>
+      </div>
+      <div class="counter-example">
+        Messages <sd-badge variant="success" size="sm" shape="pill">99+</sd-badge>
+      </div>
+    </div>
+
+    <h3>Tags/Categorías</h3>
+    <div class="demo">
+      <sd-badge variant="primary" size="sm" removable>React</sd-badge>
+      <sd-badge variant="secondary" size="sm" removable>TypeScript</sd-badge>
+      <sd-badge variant="info" size="sm" removable>Frontend</sd-badge>
+      <sd-badge variant="success" size="sm" removable>Web</sd-badge>
+    </div>
+
+    <h3>Estados de Proceso</h3>
+    <div class="demo">
+      <sd-badge variant="success" dot>Completed</sd-badge>
+      <sd-badge variant="info" dot>In Progress</sd-badge>
+      <sd-badge variant="warning" dot>Pending</sd-badge>
+      <sd-badge variant="danger" dot>Failed</sd-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tokens Utilizados</h2>
+    <div class="tokens-showcase">
+      <div class="token-section">
+        <h3>Colors</h3>
+        <ul>
+          <li><code>--sd-color-primary</code></li>
+          <li><code>--sd-color-success</code></li>
+          <li><code>--sd-color-danger</code></li>
+          <li><code>--sd-color-warning</code></li>
+          <li><code>--sd-color-blue-500</code> (info)</li>
+        </ul>
+      </div>
+      <div class="token-section">
+        <h3>Spacing</h3>
+        <ul>
+          <li><code>--sd-spacing-0.5</code> → <code>--sd-spacing-4</code></li>
+        </ul>
+      </div>
+      <div class="token-section">
+        <h3>Border Radius</h3>
+        <ul>
+          <li><code>--sd-border-radius-sm</code> (square)</li>
+          <li><code>--sd-border-radius-md</code> (rounded)</li>
+          <li><code>--sd-border-radius-full</code> (pill)</li>
+        </ul>
+      </div>
+      <div class="token-section">
+        <h3>Typography</h3>
+        <ul>
+          <li><code>--sd-font-size-xs</code> → <code>--sd-font-size-lg</code></li>
+          <li><code>--sd-font-weight-medium</code></li>
+        </ul>
+      </div>
+      <div class="token-section">
+        <h3>Motion</h3>
+        <ul>
+          <li><code>--sd-motion-duration-fast</code></li>
+          <li><code>--sd-motion-easing-ease-out</code></li>
+        </ul>
+      </div>
+      <div class="token-section">
+        <h3>Opacity</h3>
+        <ul>
+          <li><code>--sd-opacity-70</code></li>
+          <li><code>--sd-opacity-90</code></li>
+          <li><code>--sd-opacity-100</code></li>
+        </ul>
+      </div>
+      <div class="token-section">
+        <h3>Gradients</h3>
+        <ul>
+          <li><code>--sd-gradient-primary</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>API</h2>
+    <div class="api-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Propiedad</th>
+            <th>Tipo</th>
+            <th>Default</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>variant</code></td>
+            <td><code>'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'outline' | 'ghost' | 'gradient'</code></td>
+            <td><code>'primary'</code></td>
+            <td>Variante de color del badge</td>
+          </tr>
+          <tr>
+            <td><code>size</code></td>
+            <td><code>'xs' | 'sm' | 'md' | 'lg' | 'xl'</code></td>
+            <td><code>'md'</code></td>
+            <td>Tamaño del badge</td>
+          </tr>
+          <tr>
+            <td><code>shape</code></td>
+            <td><code>'rounded' | 'square' | 'pill'</code></td>
+            <td><code>'rounded'</code></td>
+            <td>Forma de los bordes</td>
+          </tr>
+          <tr>
+            <td><code>dot</code></td>
+            <td><code>boolean</code></td>
+            <td><code>false</code></td>
+            <td>Muestra un punto indicador</td>
+          </tr>
+          <tr>
+            <td><code>removable</code></td>
+            <td><code>boolean</code></td>
+            <td><code>false</code></td>
+            <td>Agrega botón de cierre</td>
+          </tr>
+          <tr>
+            <td><code>outlined</code></td>
+            <td><code>boolean</code></td>
+            <td><code>false</code></td>
+            <td>Usa estilo de solo borde</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Eventos</h2>
+    <div class="api-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Evento</th>
+            <th>Descripción</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>sd-remove</code></td>
+            <td>Se dispara al hacer clic en el botón de cierre</td>
+            <td><code>undefined</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Uso en React</h2>
+    <CodeBlock lang="tsx" code={reactExample} />
+  </section>
+
+  <section>
+    <h2>Uso en Vue</h2>
+    <CodeBlock lang="vue" code={vueExample} />
+  </section>
+
+  <section>
+    <h2>Accesibilidad</h2>
+    <ul class="accessibility-list">
+      <li>El botón de cierre incluye <code>aria-label="Remove badge"</code></li>
+      <li>Los badges son inline y respetan el flujo del documento</li>
+      <li>Los colores tienen suficiente contraste para WCAG AA</li>
+      <li>El tamaño mínimo (xs) mantiene legibilidad</li>
+      <li>Las transiciones respetan <code>prefers-reduced-motion</code></li>
+    </ul>
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section h3 {
+    margin-top: var(--sd-spacing-6);
+    margin-bottom: var(--sd-spacing-3);
+    color: var(--sd-color-text-primary);
+  }
+
+  section code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  .demo {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    display: flex;
+    gap: var(--sd-spacing-3);
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: var(--sd-spacing-4);
+  }
+
+  .use-case {
+    display: flex;
+    align-items: center;
+    gap: var(--sd-spacing-2);
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sd-color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--sd-font-size-xs);
+    font-weight: var(--sd-font-weight-semibold);
+  }
+
+  .counter-example {
+    display: flex;
+    align-items: center;
+    gap: var(--sd-spacing-2);
+    font-size: var(--sd-font-size-base);
+  }
+
+  .tokens-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .token-section {
+    padding: var(--sd-spacing-4);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+  }
+
+  .token-section h3 {
+    margin: 0 0 var(--sd-spacing-2) 0;
+    font-size: var(--sd-font-size-base);
+    color: var(--sd-color-primary);
+  }
+
+  .token-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .token-section li {
+    padding: var(--sd-spacing-1) 0;
+    font-size: var(--sd-font-size-sm);
+  }
+
+  .token-section code {
+    background: var(--sd-color-bg-primary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: 11px;
+  }
+
+  .api-table {
+    overflow-x: auto;
+    margin-top: var(--sd-spacing-4);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sd-font-size-sm);
+  }
+
+  thead {
+    background: var(--sd-color-bg-secondary);
+  }
+
+  th {
+    text-align: left;
+    padding: var(--sd-spacing-3);
+    font-weight: var(--sd-font-weight-semibold);
+    color: var(--sd-color-text-primary);
+    border-bottom: 2px solid var(--sd-color-border-primary);
+  }
+
+  td {
+    padding: var(--sd-spacing-3);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+  }
+
+  td code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .accessibility-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .accessibility-list li {
+    padding: var(--sd-spacing-2) 0;
+    padding-left: var(--sd-spacing-6);
+    position: relative;
+  }
+
+  .accessibility-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--sd-color-success);
+    font-weight: var(--sd-font-weight-bold);
+  }
+
+  .accessibility-list code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+</style>

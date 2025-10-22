@@ -1,0 +1,123 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+
+const bashReact = 'pnpm add @sd/tokens @sd/react\n\n# o con npm\nnpm install @sd/tokens @sd/react';
+
+const reactExample = `import { Button } from '@sd/react';
+import '@sd/tokens/css';
+
+function App() {
+  return (
+    <div>
+      <Button variant="primary">Hello World</Button>
+    </div>
+  );
+}`;
+
+const bashVue = 'pnpm add @sd/tokens @sd/vue';
+
+const vueExample = `<template>
+  <sd-button variant="primary">Hello World</sd-button>
+</template>
+
+<script setup>
+import { Button } from '@sd/vue';
+import '@sd/tokens/css';
+</script>`;
+
+const bashSvelte = 'pnpm add @sd/tokens @sd/svelte';
+
+const svelteExample = `<script>
+  import { Button } from '@sd/svelte';
+  import '@sd/tokens/css';
+</script>
+
+<sd-button variant="primary">Hello World</sd-button>`;
+
+const bashCore = 'pnpm add @sd/tokens @sd/core';
+
+const htmlExample = `<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="node_modules/@sd/tokens/dist/tokens.css">
+  </head>
+  <body>
+    <sd-button variant="primary">Hello World</sd-button>
+
+    <script type="module">
+      import '@sd/core';
+    </script>
+  </body>
+</html>`;
+
+const tsExample = `import type { ButtonVariant } from '@sd/core';
+
+const variant: ButtonVariant = 'primary';`;
+---
+
+<DocsLayout title="Installation">
+  <p class="lead">
+    Instala los packages necesarios según el framework que estés usando.
+  </p>
+
+  <section>
+    <h2>Para React</h2>
+    <CodeBlock lang="bash" code={bashReact} />
+
+    <h3>Uso básico</h3>
+    <CodeBlock lang="tsx" title="App.tsx" code={reactExample} />
+  </section>
+
+  <section>
+    <h2>Para Vue</h2>
+    <CodeBlock lang="bash" code={bashVue} />
+
+    <h3>Uso básico</h3>
+    <CodeBlock lang="vue" title="App.vue" code={vueExample} />
+  </section>
+
+  <section>
+    <h2>Para Svelte</h2>
+    <CodeBlock lang="bash" code={bashSvelte} />
+
+    <h3>Uso básico</h3>
+    <CodeBlock lang="svelte" title="App.svelte" code={svelteExample} />
+  </section>
+
+  <section>
+    <h2>Web Components Nativos</h2>
+    <CodeBlock lang="bash" code={bashCore} />
+
+    <h3>Uso básico</h3>
+    <CodeBlock lang="html" title="index.html" code={htmlExample} />
+  </section>
+
+  <section>
+    <h2>TypeScript</h2>
+    <p>Todos los packages incluyen tipos TypeScript. No necesitas instalación adicional.</p>
+    <CodeBlock lang="typescript" code={tsExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section h2 {
+    margin-bottom: var(--sd-spacing-4);
+  }
+
+  section h3 {
+    margin-top: var(--sd-spacing-4);
+    margin-bottom: var(--sd-spacing-2);
+    font-size: var(--sd-font-size-lg);
+  }
+</style>

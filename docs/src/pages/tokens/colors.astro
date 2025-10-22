@@ -1,0 +1,212 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const semanticColors = [
+  { name: 'Primary', token: '--sd-color-primary', class: 'bg-primary' },
+  { name: 'Secondary', token: '--sd-color-secondary', class: 'bg-secondary' },
+  { name: 'Success', token: '--sd-color-success', class: 'bg-success' },
+  { name: 'Danger', token: '--sd-color-danger', class: 'bg-danger' },
+  { name: 'Warning', token: '--sd-color-warning', class: 'bg-warning' },
+];
+
+const textColors = [
+  { name: 'Primary Text', token: '--sd-color-text-primary', class: 'bg-text-primary' },
+  { name: 'Secondary Text', token: '--sd-color-text-secondary', class: 'bg-text-secondary' },
+  { name: 'Tertiary Text', token: '--sd-color-text-tertiary', class: 'bg-text-tertiary' },
+];
+
+const bgColors = [
+  { name: 'Primary BG', token: '--sd-color-bg-primary', class: 'bg-bg-primary', border: true },
+  { name: 'Secondary BG', token: '--sd-color-bg-secondary', class: 'bg-bg-secondary' },
+  { name: 'Tertiary BG', token: '--sd-color-bg-tertiary', class: 'bg-bg-tertiary' },
+];
+
+const cssUsageExample = '.my-component {\n  color: var(--sd-color-text-primary);\n  background: var(--sd-color-bg-secondary);\n  border: 1px solid var(--sd-color-border-primary);\n}';
+
+const customThemeExample = ':root {\n  --sd-color-primary: #FF6B6B;\n  --sd-color-secondary: #4ECDC4;\n}';
+---
+
+<DocsLayout title="Colors">
+  <p class="lead">
+    Sistema de colores con tokens primitivos y semánticos para personalización completa.
+  </p>
+
+  <section>
+    <h2>Semantic Colors</h2>
+    <p>Colores con significado semántico para casos de uso específicos.</p>
+
+
+
+
+    <div class="color-grid">
+      {semanticColors.map(({ name, token, class: className }) => (
+        <div class="color-card">
+
+
+
+          <div class={`color-swatch ${className}`}></div>
+
+
+
+          <div class="color-info">
+
+
+
+            <strong>{name}</strong>
+
+
+
+            <code>{token}</code>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Text Colors</h2>
+    <div class="color-grid">
+      {textColors.map(({ name, token, class: className }) => (
+        <div class="color-card">
+
+
+
+          <div class={`color-swatch ${className}`}></div>
+
+
+
+          <div class="color-info">
+
+
+
+            <strong>{name}</strong>
+
+
+
+            <code>{token}</code>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Background Colors</h2>
+    <div class="color-grid">
+      {bgColors.map(({ name, token, class: className, border }) => (
+        <div class="color-card">
+
+
+
+          <div class={`color-swatch ${className} ${border ? 'with-border' : ''}`}></div>
+
+
+
+          <div class="color-info">
+
+
+
+            <strong>{name}</strong>
+
+
+
+            <code>{token}</code>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Uso en CSS</h2>
+    <CodeBlock
+      lang="css" code=`${cssUsageExample}`}
+      />
+  </section>
+
+  <section>
+    <h2>Personalización</h2>
+    <p>Sobrescribe los colores en tu tema personalizado:</p>
+    <CodeBlock
+      lang="css" code=`${customThemeExample}`}
+      />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .color-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .color-swatch {
+    height: 100px;
+    width: 100%;
+  }
+
+  .color-swatch.bg-primary { background: var(--sd-color-primary); }
+  .color-swatch.bg-secondary { background: var(--sd-color-secondary); }
+  .color-swatch.bg-success { background: var(--sd-color-success); }
+  .color-swatch.bg-danger { background: var(--sd-color-danger); }
+  .color-swatch.bg-warning { background: var(--sd-color-warning); }
+
+  .color-swatch.bg-text-primary { background: var(--sd-color-text-primary); }
+  .color-swatch.bg-text-secondary { background: var(--sd-color-text-secondary); }
+  .color-swatch.bg-text-tertiary { background: var(--sd-color-text-tertiary); }
+
+  .color-swatch.bg-bg-primary { background: var(--sd-color-bg-primary); }
+  .color-swatch.bg-bg-secondary { background: var(--sd-color-bg-secondary); }
+  .color-swatch.bg-bg-tertiary { background: var(--sd-color-bg-tertiary); }
+
+  .color-swatch.with-border { border: 1px solid var(--sd-color-border-primary); }
+
+  .color-swatch.bg-primary { background: var(--sd-color-primary); }
+  .color-swatch.bg-secondary { background: var(--sd-color-secondary); }
+  .color-swatch.bg-success { background: var(--sd-color-success); }
+  .color-swatch.bg-danger { background: var(--sd-color-danger); }
+  .color-swatch.bg-warning { background: var(--sd-color-warning); }
+
+  .color-swatch.bg-text-primary { background: var(--sd-color-text-primary); }
+  .color-swatch.bg-text-secondary { background: var(--sd-color-text-secondary); }
+  .color-swatch.bg-text-tertiary { background: var(--sd-color-text-tertiary); }
+
+  .color-swatch.bg-bg-primary { background: var(--sd-color-bg-primary); }
+  .color-swatch.bg-bg-secondary { background: var(--sd-color-bg-secondary); }
+  .color-swatch.bg-bg-tertiary { background: var(--sd-color-bg-tertiary); }
+
+  .color-swatch.with-border { border: 1px solid var(--sd-color-border-primary); }
+
+  .color-info {
+    padding: var(--sd-spacing-3);
+  }
+
+  .color-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .color-info code {
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-secondary);
+    font-family: var(--sd-font-family-mono);
+  }
+</style>

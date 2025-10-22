@@ -1,0 +1,41 @@
+{
+  "name": "@sd/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens for the SD design system",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./css": "./dist/tokens.css",
+    "./scss": "./dist/tokens.scss",
+    "./json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "pnpm build:tokens && pnpm build:js",
+    "build:tokens": "node sd.config.mjs",
+    "build:js": "tsc",
+    "dev": "pnpm build",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.2.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.3.1"
+  },
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables",
+    "theming"
+  ],
+  "license": "MIT"
+}

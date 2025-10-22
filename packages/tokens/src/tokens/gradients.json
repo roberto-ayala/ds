@@ -1,0 +1,64 @@
+{
+  "gradient": {
+    "primary": {
+      "value": "linear-gradient(135deg, {color.blue.500} 0%, {color.blue.700} 100%)",
+      "type": "color",
+      "description": "Primary gradient"
+    },
+    "secondary": {
+      "value": "linear-gradient(135deg, {color.gray.500} 0%, {color.gray.700} 100%)",
+      "type": "color",
+      "description": "Secondary gradient"
+    },
+    "success": {
+      "value": "linear-gradient(135deg, {color.green.400} 0%, {color.green.600} 100%)",
+      "type": "color",
+      "description": "Success gradient"
+    },
+    "danger": {
+      "value": "linear-gradient(135deg, {color.red.400} 0%, {color.red.600} 100%)",
+      "type": "color",
+      "description": "Danger/error gradient"
+    },
+    "warning": {
+      "value": "linear-gradient(135deg, {color.yellow.400} 0%, {color.yellow.600} 100%)",
+      "type": "color",
+      "description": "Warning gradient"
+    },
+    "shimmer": {
+      "value": "linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%)",
+      "type": "color",
+      "description": "Shimmer effect for loading states"
+    },
+    "rainbow": {
+      "value": "linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)",
+      "type": "color",
+      "description": "Rainbow gradient"
+    },
+    "sunset": {
+      "value": "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+      "type": "color",
+      "description": "Sunset gradient"
+    },
+    "ocean": {
+      "value": "linear-gradient(135deg, #2e3192 0%, #1bffff 100%)",
+      "type": "color",
+      "description": "Ocean gradient"
+    },
+    "forest": {
+      "value": "linear-gradient(135deg, #0ba360 0%, #3cba92 100%)",
+      "type": "color",
+      "description": "Forest gradient"
+    },
+    "radial-primary": {
+      "value": "radial-gradient(circle at center, {color.blue.400} 0%, {color.blue.700} 100%)",
+      "type": "color",
+      "description": "Radial primary gradient"
+    },
+    "radial-glow": {
+      "value": "radial-gradient(circle at center, rgba(59, 130, 246, 0.3) 0%, transparent 70%)",
+      "type": "color",
+      "description": "Radial glow effect"
+    }
+  }
+}

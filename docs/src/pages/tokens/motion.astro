@@ -1,0 +1,225 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const durations = [
+  { name: 'Instant', token: '--sd-motion-duration-instant', value: '0ms', description: 'Sin animación' },
+  { name: 'Fast', token: '--sd-motion-duration-fast', value: '100ms', description: 'Interacciones rápidas' },
+  { name: 'Normal', token: '--sd-motion-duration-normal', value: '200ms', description: 'Transiciones estándar' },
+  { name: 'Moderate', token: '--sd-motion-duration-moderate', value: '300ms', description: 'Animaciones moderadas' },
+  { name: 'Slow', token: '--sd-motion-duration-slow', value: '400ms', description: 'Transiciones lentas' },
+  { name: 'Slower', token: '--sd-motion-duration-slower', value: '600ms', description: 'Animaciones complejas' },
+  { name: 'Slowest', token: '--sd-motion-duration-slowest', value: '1000ms', description: 'Efectos dramáticos' },
+];
+
+const easings = [
+  { name: 'Linear', token: '--sd-motion-easing-linear', value: 'linear', description: 'Velocidad constante' },
+  { name: 'Ease In', token: '--sd-motion-easing-ease-in', value: 'cubic-bezier(0.4, 0, 1, 1)', description: 'Inicio lento' },
+  { name: 'Ease Out', token: '--sd-motion-easing-ease-out', value: 'cubic-bezier(0, 0, 0.2, 1)', description: 'Final suave' },
+  { name: 'Ease In Out', token: '--sd-motion-easing-ease-in-out', value: 'cubic-bezier(0.4, 0, 0.2, 1)', description: 'Inicio y final suaves' },
+  { name: 'Spring', token: '--sd-motion-easing-spring', value: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)', description: 'Efecto rebote' },
+  { name: 'Bounce', token: '--sd-motion-easing-bounce', value: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)', description: 'Rebote pronunciado' },
+];
+
+const cssExample = '.button {\n  transition: \n    background-color var(--sd-motion-duration-fast) var(--sd-motion-easing-ease-out),\n    transform var(--sd-motion-duration-normal) var(--sd-motion-easing-spring);\n}\n\n.button:hover {\n  transform: scale(1.05);\n}';
+
+const animationExample = '@keyframes slide-in {\n  from {\n    opacity: 0;\n    transform: translateY(20px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n.card {\n  animation: slide-in var(--sd-motion-duration-moderate) var(--sd-motion-easing-ease-out);\n}';
+
+const accessibilityExample = '@media (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: var(--sd-motion-duration-instant) !important;\n    transition-duration: var(--sd-motion-duration-instant) !important;\n  }\n}';
+---
+
+<DocsLayout title="Motion">
+  <p class="lead">
+    Tokens de animación y transición para crear experiencias fluidas y consistentes.
+  </p>
+
+  <section>
+    <h2>Duraciones</h2>
+    <p>Duraciones predefinidas para diferentes tipos de animaciones.</p>
+
+    <div class="token-grid">
+      {durations.map(({ name, token, value, description }) => (
+        <div class="token-card">
+          <div class="demo-box" data-duration={token}>
+            <div class="animated-element"></div>
+          </div>
+          <div class="token-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+            <p>{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Easing Functions</h2>
+    <p>Curvas de aceleración para diferentes efectos de animación.</p>
+
+    <div class="token-grid">
+      {easings.map(({ name, token, value, description }) => (
+        <div class="token-card">
+          <div class="demo-box" data-easing={token}>
+            <div class="animated-element"></div>
+          </div>
+          <div class="token-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="easing-value">{value}</span>
+            <p>{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Uso en Transiciones</h2>
+    <CodeBlock lang="css" code={cssExample} />
+  </section>
+
+  <section>
+    <h2>Uso en Animaciones</h2>
+    <CodeBlock lang="css" code={animationExample} />
+  </section>
+
+  <section>
+    <h2>Accesibilidad</h2>
+    <p>Respeta las preferencias de movimiento reducido del usuario:</p>
+    <CodeBlock lang="css" code={accessibilityExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .token-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .demo-box {
+    height: 80px;
+    background: var(--sd-color-bg-secondary);
+    display: flex;
+    align-items: center;
+    padding: var(--sd-spacing-4);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .animated-element {
+    width: 40px;
+    height: 40px;
+    background: var(--sd-color-primary);
+    border-radius: var(--sd-border-radius-sm);
+    transition: transform 0.3s ease-out;
+  }
+
+  .demo-box:hover .animated-element {
+    transform: translateX(calc(100% + 20px));
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-instant"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-instant);
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-fast"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-fast);
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-normal"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-normal);
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-moderate"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-moderate);
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-slow"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-slow);
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-slower"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-slower);
+  }
+
+  .demo-box[data-duration="--sd-motion-duration-slowest"]:hover .animated-element {
+    transition-duration: var(--sd-motion-duration-slowest);
+  }
+
+  .demo-box[data-easing="--sd-motion-easing-linear"]:hover .animated-element {
+    transition-timing-function: var(--sd-motion-easing-linear);
+  }
+
+  .demo-box[data-easing="--sd-motion-easing-ease-in"]:hover .animated-element {
+    transition-timing-function: var(--sd-motion-easing-ease-in);
+  }
+
+  .demo-box[data-easing="--sd-motion-easing-ease-out"]:hover .animated-element {
+    transition-timing-function: var(--sd-motion-easing-ease-out);
+  }
+
+  .demo-box[data-easing="--sd-motion-easing-ease-in-out"]:hover .animated-element {
+    transition-timing-function: var(--sd-motion-easing-ease-in-out);
+  }
+
+  .demo-box[data-easing="--sd-motion-easing-spring"]:hover .animated-element {
+    transition-timing-function: var(--sd-motion-easing-spring);
+  }
+
+  .demo-box[data-easing="--sd-motion-easing-bounce"]:hover .animated-element {
+    transition-timing-function: var(--sd-motion-easing-bounce);
+  }
+
+  .token-info {
+    padding: var(--sd-spacing-3);
+  }
+
+  .token-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+    color: var(--sd-color-text-primary);
+  }
+
+  .token-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .token-info .value,
+  .token-info .easing-value {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+    margin-bottom: var(--sd-spacing-2);
+    font-family: var(--sd-font-family-mono);
+  }
+
+  .token-info p {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+</style>

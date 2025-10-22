@@ -1,0 +1,209 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Typography">
+  <p class="lead">
+    Sistema tipográfico con escalas de tamaño, peso y altura de línea.
+  </p>
+
+  <section>
+    <h2>Font Sizes</h2>
+    <div class="type-scale">
+      <div class="type-sample" style="font-size: var(--sd-font-size-xs);">
+        <span class="size-label">xs</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+      <div class="type-sample" style="font-size: var(--sd-font-size-sm);">
+        <span class="size-label">sm</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+      <div class="type-sample" style="font-size: var(--sd-font-size-base);">
+        <span class="size-label">base</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+      <div class="type-sample" style="font-size: var(--sd-font-size-lg);">
+        <span class="size-label">lg</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+      <div class="type-sample" style="font-size: var(--sd-font-size-xl);">
+        <span class="size-label">xl</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+      <div class="type-sample" style="font-size: var(--sd-font-size-2xl);">
+        <span class="size-label">2xl</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+      <div class="type-sample" style="font-size: var(--sd-font-size-3xl);">
+        <span class="size-label">3xl</span>
+        <span>The quick brown fox jumps over the lazy dog</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Font Weights</h2>
+    <div class="weight-samples">
+      <p style="font-weight: var(--sd-font-weight-light);">Light (300) - The quick brown fox</p>
+      <p style="font-weight: var(--sd-font-weight-normal);">Normal (400) - The quick brown fox</p>
+      <p style="font-weight: var(--sd-font-weight-medium);">Medium (500) - The quick brown fox</p>
+      <p style="font-weight: var(--sd-font-weight-semibold);">Semibold (600) - The quick brown fox</p>
+      <p style="font-weight: var(--sd-font-weight-bold);">Bold (700) - The quick brown fox</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Font Families</h2>
+    <div class="font-families">
+      <div class="font-sample">
+        <code>--sd-font-family-sans</code>
+        <p style="font-family: var(--sd-font-family-sans);">
+          The quick brown fox jumps over the lazy dog
+        </p>
+      </div>
+      <div class="font-sample">
+        <code>--sd-font-family-mono</code>
+        <p style="font-family: var(--sd-font-family-mono);">
+          The quick brown fox jumps over the lazy dog
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tokens Disponibles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Value</th>
+          <th>Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--sd-font-size-xs</code></td>
+          <td>0.75rem</td>
+          <td>Texto muy pequeño</td>
+        </tr>
+        <tr>
+          <td><code>--sd-font-size-sm</code></td>
+          <td>0.875rem</td>
+          <td>Texto pequeño</td>
+        </tr>
+        <tr>
+          <td><code>--sd-font-size-base</code></td>
+          <td>1rem</td>
+          <td>Texto base</td>
+        </tr>
+        <tr>
+          <td><code>--sd-font-size-lg</code></td>
+          <td>1.125rem</td>
+          <td>Texto grande</td>
+        </tr>
+        <tr>
+          <td><code>--sd-font-weight-normal</code></td>
+          <td>400</td>
+          <td>Peso normal</td>
+        </tr>
+        <tr>
+          <td><code>--sd-font-weight-medium</code></td>
+          <td>500</td>
+          <td>Peso medio</td>
+        </tr>
+        <tr>
+          <td><code>--sd-font-weight-bold</code></td>
+          <td>700</td>
+          <td>Peso negrita</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .type-scale {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .type-sample {
+    padding: var(--sd-spacing-4);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+    display: flex;
+    align-items: baseline;
+    gap: var(--sd-spacing-4);
+  }
+
+  .type-sample:last-child {
+    border-bottom: none;
+  }
+
+  .size-label {
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-secondary);
+    min-width: 40px;
+    font-family: var(--sd-font-family-mono);
+  }
+
+  .weight-samples p {
+    margin: var(--sd-spacing-3) 0;
+    font-size: var(--sd-font-size-lg);
+  }
+
+  .font-families {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-4);
+  }
+
+  .font-sample {
+    padding: var(--sd-spacing-4);
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+  }
+
+  .font-sample code {
+    display: block;
+    margin-bottom: var(--sd-spacing-2);
+    color: var(--sd-color-text-secondary);
+  }
+
+  .font-sample p {
+    margin: 0;
+    font-size: var(--sd-font-size-lg);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    text-align: left;
+    padding: var(--sd-spacing-3);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+  }
+
+  th {
+    font-weight: var(--sd-font-weight-semibold);
+    background: var(--sd-color-bg-secondary);
+  }
+
+  td code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+  }
+</style>

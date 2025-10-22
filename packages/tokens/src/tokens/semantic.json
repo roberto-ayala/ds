@@ -1,0 +1,118 @@
+{
+  "color": {
+    "primary": { "value": "{color.blue.500}" },
+    "primary-hover": { "value": "{color.blue.600}" },
+    "primary-active": { "value": "{color.blue.700}" },
+    "secondary": { "value": "{color.gray.500}" },
+    "secondary-hover": { "value": "{color.gray.600}" },
+    "secondary-active": { "value": "{color.gray.700}" },
+    "success": { "value": "{color.green.500}" },
+    "success-hover": { "value": "{color.green.600}" },
+    "danger": { "value": "{color.red.500}" },
+    "danger-hover": { "value": "{color.red.600}" },
+    "warning": { "value": "{color.yellow.500}" },
+    "warning-hover": { "value": "{color.yellow.600}" },
+    "text": {
+      "primary": { "value": "{color.gray.900}" },
+      "secondary": { "value": "{color.gray.600}" },
+      "tertiary": { "value": "{color.gray.500}" },
+      "inverse": { "value": "{color.white}" },
+      "disabled": { "value": "{color.gray.400}" }
+    },
+    "bg": {
+      "primary": { "value": "{color.white}" },
+      "secondary": { "value": "{color.gray.50}" },
+      "tertiary": { "value": "{color.gray.100}" },
+      "inverse": { "value": "{color.gray.900}" }
+    },
+    "border": {
+      "primary": { "value": "{color.gray.200}" },
+      "secondary": { "value": "{color.gray.300}" },
+      "focus": { "value": "{color.blue.500}" }
+    }
+  },
+  "transition": {
+    "fast": { "value": "{motion.duration.fast} {motion.easing.ease-out}" },
+    "normal": { "value": "{motion.duration.normal} {motion.easing.ease-out}" },
+    "slow": { "value": "{motion.duration.slow} {motion.easing.ease-out}" },
+    "hover": { "value": "{motion.duration.fast} {motion.easing.ease-out}" },
+    "modal": {
+      "value": "{motion.duration.moderate} {motion.easing.ease-in-out}"
+    },
+    "bounce": { "value": "{motion.duration.moderate} {motion.easing.bounce}" }
+  },
+  "layer": {
+    "dropdown": { "value": "{z-index.dropdown}" },
+    "sticky": { "value": "{z-index.sticky}" },
+    "modal": { "value": "{z-index.modal}" },
+    "tooltip": { "value": "{z-index.tooltip}" },
+    "notification": { "value": "{z-index.notification}" }
+  },
+  "state": {
+    "opacity": {
+      "disabled": { "value": "{opacity.disabled}" },
+      "hover": { "value": "{opacity.hover}" },
+      "active": { "value": "{opacity.active}" },
+      "overlay": { "value": "{opacity.overlay}" }
+    }
+  },
+  "component": {
+    "button": {
+      "height": {
+        "sm": { "value": "{size.button.height.sm}" },
+        "md": { "value": "{size.button.height.md}" },
+        "lg": { "value": "{size.button.height.lg}" }
+      }
+    },
+    "input": {
+      "height": {
+        "sm": { "value": "{size.input.height.sm}" },
+        "md": { "value": "{size.input.height.md}" },
+        "lg": { "value": "{size.input.height.lg}" }
+      }
+    },
+    "icon": {
+      "sm": { "value": "{size.icon.sm}" },
+      "md": { "value": "{size.icon.md}" },
+      "lg": { "value": "{size.icon.lg}" }
+    },
+    "avatar": {
+      "sm": { "value": "{size.avatar.sm}" },
+      "md": { "value": "{size.avatar.md}" },
+      "lg": { "value": "{size.avatar.lg}" }
+    }
+  },
+  "effect": {
+    "blur": {
+      "light": { "value": "{blur.sm}" },
+      "medium": { "value": "{blur.md}" },
+      "heavy": { "value": "{blur.lg}" },
+      "glass": { "value": "{blur.glass}" }
+    },
+    "gradient": {
+      "primary": { "value": "{gradient.primary}" },
+      "success": { "value": "{gradient.success}" },
+      "danger": { "value": "{gradient.danger}" }
+    }
+  },
+  "layout": {
+    "gap": {
+      "sm": { "value": "{grid.gap.sm}" },
+      "md": { "value": "{grid.gap.md}" },
+      "lg": { "value": "{grid.gap.lg}" }
+    },
+    "container": {
+      "sm": { "value": "{size.container.sm}" },
+      "md": { "value": "{size.container.md}" },
+      "lg": { "value": "{size.container.lg}" },
+      "xl": { "value": "{size.container.xl}" }
+    }
+  },
+  "accessibility": {
+    "focus-ring": {
+      "width": { "value": "{focus.ring.width}" },
+      "color": { "value": "{focus.ring.color}" },
+      "offset": { "value": "{focus.ring.offset}" }
+    }
+  }
+}

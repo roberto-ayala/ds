@@ -1,0 +1,53 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Input">
+  <p class="description">
+    Campo de entrada de texto con validación y múltiples estados.
+  </p>
+
+  <section>
+    <h2>Ejemplo Básico</h2>
+    <div class="demo">
+      <sd-input label="Email" placeholder="tu@email.com"></sd-input>
+      <sd-input label="Password" type="password" placeholder="••••••••"></sd-input>
+    </div>
+  </section>
+
+  <section>
+    <h2>Con Estados</h2>
+    <div class="demo">
+      <sd-input label="Campo con error" error="Este campo es requerido"></sd-input>
+      <sd-input label="Campo con helper" helper-text="Ingresa tu email"></sd-input>
+      <sd-input label="Campo deshabilitado" disabled value="Disabled"></sd-input>
+    </div>
+  </section>
+
+  <section>
+    <h2>📚 Documentación completa</h2>
+    <p>Esta página está en construcción. Usa el componente Button como referencia para documentar Input siguiendo el mismo patrón.</p>
+  </section>
+</DocsLayout>
+
+<style>
+  .description {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-6);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .demo {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-4);
+    max-width: 400px;
+  }
+</style>

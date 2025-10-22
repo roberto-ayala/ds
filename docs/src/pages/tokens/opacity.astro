@@ -1,0 +1,290 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const opacityLevels = [
+  { name: '0%', token: '--sd-opacity-0', value: '0' },
+  { name: '5%', token: '--sd-opacity-5', value: '0.05' },
+  { name: '10%', token: '--sd-opacity-10', value: '0.1' },
+  { name: '20%', token: '--sd-opacity-20', value: '0.2' },
+  { name: '30%', token: '--sd-opacity-30', value: '0.3' },
+  { name: '40%', token: '--sd-opacity-40', value: '0.4' },
+  { name: '50%', token: '--sd-opacity-50', value: '0.5' },
+  { name: '60%', token: '--sd-opacity-60', value: '0.6' },
+  { name: '70%', token: '--sd-opacity-70', value: '0.7' },
+  { name: '80%', token: '--sd-opacity-80', value: '0.8' },
+  { name: '90%', token: '--sd-opacity-90', value: '0.9' },
+  { name: '95%', token: '--sd-opacity-95', value: '0.95' },
+  { name: '100%', token: '--sd-opacity-100', value: '1' },
+];
+
+const semanticOpacity = [
+  { name: 'Disabled', token: '--sd-opacity-disabled', value: '0.4', usage: 'Elementos deshabilitados' },
+  { name: 'Hover', token: '--sd-opacity-hover', value: '0.8', usage: 'Estado hover' },
+  { name: 'Active', token: '--sd-opacity-active', value: '0.9', usage: 'Estado activo/pressed' },
+  { name: 'Overlay Light', token: '--sd-opacity-overlay-light', value: '0.5', usage: 'Overlays claros' },
+  { name: 'Overlay Dark', token: '--sd-opacity-overlay-dark', value: '0.8', usage: 'Overlays oscuros' },
+];
+
+const disabledExample = '.button:disabled {\n  opacity: var(--sd-opacity-disabled);\n  cursor: not-allowed;\n}';
+
+const hoverExample = '.card {\n  transition: opacity var(--sd-motion-duration-fast);\n}\n\n.card:hover {\n  opacity: var(--sd-opacity-hover);\n}';
+
+const overlayExample = '.modal-overlay {\n  background: rgba(0, 0, 0, var(--sd-opacity-overlay-dark));\n  backdrop-filter: blur(4px);\n}\n\n.tooltip-overlay {\n  background: rgba(255, 255, 255, var(--sd-opacity-overlay-light));\n}';
+
+const imageExample = '.hero-image {\n  position: relative;\n}\n\n.hero-image::after {\n  content: "";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(to bottom, \n    rgba(0, 0, 0, var(--sd-opacity-0)),\n    rgba(0, 0, 0, var(--sd-opacity-70))\n  );\n}';
+---
+
+<DocsLayout title="Opacity">
+  <p class="lead">
+    Tokens de opacidad para estados, overlays y efectos visuales.
+  </p>
+
+  <section>
+    <h2>Niveles de Opacidad</h2>
+    <p>Escala completa de 0 a 100% en incrementos útiles.</p>
+
+    <div class="opacity-grid">
+      {opacityLevels.map(({ name, token, value }) => (
+        <div class="opacity-card">
+          <div class="opacity-demo">
+            <div class="opacity-layer" style={`opacity: ${value};`}></div>
+          </div>
+          <div class="opacity-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Opacidad Semántica</h2>
+    <p>Valores de opacidad con significado específico.</p>
+
+    <div class="semantic-grid">
+      {semanticOpacity.map(({ name, token, value, usage }) => (
+        <div class="semantic-card">
+          <div class="opacity-demo">
+            <div class="opacity-layer" style={`opacity: ${value};`}></div>
+          </div>
+          <div class="semantic-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+            <p class="usage">{usage}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Estados Deshabilitados</h2>
+    <div class="demo-section">
+      <button class="demo-button">Normal</button>
+      <button class="demo-button" disabled>Disabled</button>
+    </div>
+    <CodeBlock lang="css" code={disabledExample} />
+  </section>
+
+  <section>
+    <h2>Estados Hover</h2>
+    <div class="demo-section">
+      <div class="demo-card">Hover sobre mí</div>
+    </div>
+    <CodeBlock lang="css" code={hoverExample} />
+  </section>
+
+  <section>
+    <h2>Overlays</h2>
+    <CodeBlock lang="css" code={overlayExample} />
+  </section>
+
+  <section>
+    <h2>Gradientes con Opacidad</h2>
+    <div class="demo-section">
+      <div class="image-overlay-demo">
+        <div class="gradient-overlay"></div>
+        <span>Contenido sobre imagen</span>
+      </div>
+    </div>
+    <CodeBlock lang="css" code={imageExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .opacity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--sd-spacing-3);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .opacity-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .opacity-demo {
+    height: 80px;
+    background:
+      repeating-conic-gradient(#e5e7eb 0% 25%, white 0% 50%)
+      50% / 20px 20px;
+    position: relative;
+  }
+
+  .opacity-layer {
+    position: absolute;
+    inset: 0;
+    background: var(--sd-color-primary);
+  }
+
+  .opacity-info {
+    padding: var(--sd-spacing-2);
+    text-align: center;
+  }
+
+  .opacity-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  .opacity-info code {
+    display: block;
+    font-size: 10px;
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .opacity-info .value {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+  }
+
+  .semantic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .semantic-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .semantic-info {
+    padding: var(--sd-spacing-3);
+  }
+
+  .semantic-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .semantic-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .semantic-info .value {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+    margin-bottom: var(--sd-spacing-2);
+  }
+
+  .semantic-info .usage {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  .demo-section {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-4);
+    display: flex;
+    gap: var(--sd-spacing-4);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .demo-button {
+    background: var(--sd-color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--sd-border-radius-md);
+    padding: var(--sd-spacing-3) var(--sd-spacing-6);
+    font-weight: var(--sd-font-weight-medium);
+    cursor: pointer;
+  }
+
+  .demo-button:disabled {
+    opacity: var(--sd-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .demo-card {
+    padding: var(--sd-spacing-6);
+    background: var(--sd-color-primary);
+    color: white;
+    border-radius: var(--sd-border-radius-md);
+    transition: opacity var(--sd-motion-duration-fast);
+    cursor: pointer;
+  }
+
+  .demo-card:hover {
+    opacity: var(--sd-opacity-hover);
+  }
+
+  .image-overlay-demo {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--sd-border-radius-md);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--sd-spacing-4);
+  }
+
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(0, 0, 0, var(--sd-opacity-0)),
+      rgba(0, 0, 0, var(--sd-opacity-70))
+    );
+    border-radius: var(--sd-border-radius-md);
+  }
+
+  .image-overlay-demo span {
+    position: relative;
+    color: white;
+    font-weight: var(--sd-font-weight-semibold);
+    font-size: var(--sd-font-size-lg);
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+const spacings = [
+  { token: '--sd-spacing-1', value: '0.25rem (4px)', class: 'spacing-1' },
+  { token: '--sd-spacing-2', value: '0.5rem (8px)', class: 'spacing-2' },
+  { token: '--sd-spacing-3', value: '0.75rem (12px)', class: 'spacing-3' },
+  { token: '--sd-spacing-4', value: '1rem (16px)', class: 'spacing-4' },
+  { token: '--sd-spacing-6', value: '1.5rem (24px)', class: 'spacing-6' },
+  { token: '--sd-spacing-8', value: '2rem (32px)', class: 'spacing-8' },
+  { token: '--sd-spacing-12', value: '3rem (48px)', class: 'spacing-12' },
+  { token: '--sd-spacing-16', value: '4rem (64px)', class: 'spacing-16' },
+];
+---
+
+<DocsLayout title="Spacing">
+  <p class="lead">
+    Sistema de espaciado consistente basado en una escala de 0.25rem (4px).
+  </p>
+
+  <section>
+    <h2>Escala de Espaciado</h2>
+    <p>Todos los valores están basados en múltiplos de 0.25rem (4px).</p>
+
+    <div class="spacing-scale">
+      {spacings.map(({ token, value, class: className }) => (
+        <div class="spacing-item">
+          <div class={`spacing-visual ${className}`}></div>
+          <div class="spacing-info">
+            <code>{token}</code>
+            <span>{value}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Uso en CSS</h2>
+    <pre><code>.my-component &#123;
+  padding: var(--sd-spacing-4);
+  margin-bottom: var(--sd-spacing-6);
+  gap: var(--sd-spacing-2);
+&#125;</code></pre>
+  </section>
+
+  <section>
+    <h2>Guía de Uso</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Uso Recomendado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>spacing-1</code> - <code>spacing-2</code></td>
+          <td>Espaciado compacto (iconos, chips, badges)</td>
+        </tr>
+        <tr>
+          <td><code>spacing-3</code> - <code>spacing-4</code></td>
+          <td>Espaciado estándar (padding de botones, inputs)</td>
+        </tr>
+        <tr>
+          <td><code>spacing-6</code> - <code>spacing-8</code></td>
+          <td>Espaciado generoso (secciones, cards)</td>
+        </tr>
+        <tr>
+          <td><code>spacing-12</code> - <code>spacing-16</code></td>
+          <td>Espaciado amplio (layouts, márgenes grandes)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .spacing-scale {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-3);
+  }
+
+  .spacing-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sd-spacing-4);
+    padding: var(--sd-spacing-3);
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+  }
+
+  .spacing-visual {
+    height: 32px;
+    background: var(--sd-color-primary);
+    border-radius: var(--sd-border-radius-sm);
+    flex-shrink: 0;
+  }
+
+  .spacing-visual.spacing-1 { width: var(--sd-spacing-1); }
+  .spacing-visual.spacing-2 { width: var(--sd-spacing-2); }
+  .spacing-visual.spacing-3 { width: var(--sd-spacing-3); }
+  .spacing-visual.spacing-4 { width: var(--sd-spacing-4); }
+  .spacing-visual.spacing-6 { width: var(--sd-spacing-6); }
+  .spacing-visual.spacing-8 { width: var(--sd-spacing-8); }
+  .spacing-visual.spacing-12 { width: var(--sd-spacing-12); }
+  .spacing-visual.spacing-16 { width: var(--sd-spacing-16); }
+
+  .spacing-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-1);
+  }
+
+  .spacing-info code {
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+    font-weight: var(--sd-font-weight-semibold);
+  }
+
+  .spacing-info span {
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  pre {
+    background: var(--sd-color-bg-inverse);
+    color: var(--sd-color-text-inverse);
+    padding: var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    text-align: left;
+    padding: var(--sd-spacing-3);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+  }
+
+  th {
+    font-weight: var(--sd-font-weight-semibold);
+    background: var(--sd-color-bg-secondary);
+  }
+
+  td code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+  }
+</style>

@@ -1,0 +1,49 @@
+{
+  "blur": {
+    "none": {
+      "value": "0",
+      "type": "dimension",
+      "description": "No blur"
+    },
+    "sm": {
+      "value": "4px",
+      "type": "dimension",
+      "description": "Small blur effect"
+    },
+    "md": {
+      "value": "8px",
+      "type": "dimension",
+      "description": "Medium blur effect (default)"
+    },
+    "lg": {
+      "value": "16px",
+      "type": "dimension",
+      "description": "Large blur effect"
+    },
+    "xl": {
+      "value": "24px",
+      "type": "dimension",
+      "description": "Extra large blur effect"
+    },
+    "2xl": {
+      "value": "40px",
+      "type": "dimension",
+      "description": "2X large blur effect"
+    },
+    "3xl": {
+      "value": "64px",
+      "type": "dimension",
+      "description": "3X large blur effect"
+    },
+    "glass": {
+      "value": "12px",
+      "type": "dimension",
+      "description": "Glass morphism blur effect"
+    },
+    "backdrop": {
+      "value": "8px",
+      "type": "dimension",
+      "description": "Backdrop blur for overlays"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "focus": {
+    "ring": {
+      "width": {
+        "value": "2px",
+        "type": "dimension",
+        "description": "Focus ring width"
+      },
+      "offset": {
+        "value": "2px",
+        "type": "dimension",
+        "description": "Focus ring offset from element"
+      },
+      "color": {
+        "value": "{color.blue.500}",
+        "type": "color",
+        "description": "Focus ring color"
+      },
+      "style": {
+        "value": "solid",
+        "type": "string",
+        "description": "Focus ring style"
+      },
+      "opacity": {
+        "value": "0.5",
+        "type": "number",
+        "description": "Focus ring opacity"
+      }
+    },
+    "outline": {
+      "width": {
+        "value": "2px",
+        "type": "dimension",
+        "description": "Focus outline width"
+      },
+      "color": {
+        "value": "{color.blue.500}",
+        "type": "color",
+        "description": "Focus outline color"
+      },
+      "style": {
+        "value": "solid",
+        "type": "string",
+        "description": "Focus outline style"
+      },
+      "offset": {
+        "value": "2px",
+        "type": "dimension",
+        "description": "Focus outline offset"
+      }
+    },
+    "indicator": {
+      "primary": {
+        "value": "{color.blue.500}",
+        "type": "color",
+        "description": "Primary focus indicator color"
+      },
+      "error": {
+        "value": "{color.red.500}",
+        "type": "color",
+        "description": "Error focus indicator color"
+      },
+      "success": {
+        "value": "{color.green.500}",
+        "type": "color",
+        "description": "Success focus indicator color"
+      }
+    }
+  }
+}

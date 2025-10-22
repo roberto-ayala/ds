@@ -1,0 +1,181 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+const shadows = [
+  { token: '--sd-shadow-sm', name: 'Small', description: 'Elevación sutil', class: 'shadow-sm' },
+  { token: '--sd-shadow-base', name: 'Base', description: 'Elevación estándar', class: 'shadow-base' },
+  { token: '--sd-shadow-md', name: 'Medium', description: 'Elevación media', class: 'shadow-md' },
+  { token: '--sd-shadow-lg', name: 'Large', description: 'Elevación alta', class: 'shadow-lg' },
+  { token: '--sd-shadow-xl', name: 'Extra Large', description: 'Elevación muy alta', class: 'shadow-xl' },
+  { token: '--sd-shadow-2xl', name: '2X Large', description: 'Elevación máxima', class: 'shadow-2xl' },
+];
+---
+
+<DocsLayout title="Shadows">
+  <p class="lead">
+    Sistema de sombras para crear jerarquía y profundidad visual.
+  </p>
+
+  <section>
+    <h2>Elevaciones</h2>
+    <div class="shadow-grid">
+      {shadows.map(({ token, name, description, class: className }) => (
+        <div class="shadow-card">
+          <div class={`shadow-demo ${className}`}></div>
+          <code>{token}</code>
+          <p>{description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Sombra Interior</h2>
+    <div class="shadow-grid">
+      <div class="shadow-card">
+        <div class="shadow-demo shadow-inner"></div>
+        <code>--sd-shadow-inner</code>
+        <p>Sombra interna</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Uso en CSS</h2>
+    <pre><code>.card &#123;
+  box-shadow: var(--sd-shadow-md);
+&#125;
+
+.card:hover &#123;
+  box-shadow: var(--sd-shadow-lg);
+&#125;</code></pre>
+  </section>
+
+  <section>
+    <h2>Guía de Uso</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Shadow</th>
+          <th>Uso Recomendado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>shadow-sm</code></td>
+          <td>Botones, inputs en focus</td>
+        </tr>
+        <tr>
+          <td><code>shadow-base</code></td>
+          <td>Cards pequeños, dropdowns cerrados</td>
+        </tr>
+        <tr>
+          <td><code>shadow-md</code></td>
+          <td>Cards estándar, elementos elevados</td>
+        </tr>
+        <tr>
+          <td><code>shadow-lg</code></td>
+          <td>Modals, popovers, menús abiertos</td>
+        </tr>
+        <tr>
+          <td><code>shadow-xl</code></td>
+          <td>Elementos flotantes importantes</td>
+        </tr>
+        <tr>
+          <td><code>shadow-2xl</code></td>
+          <td>Overlays, elementos máxima prioridad</td>
+        </tr>
+        <tr>
+          <td><code>shadow-inner</code></td>
+          <td>Inputs, áreas hundidas</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .shadow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sd-spacing-6);
+  }
+
+  .shadow-card {
+    text-align: center;
+  }
+
+  .shadow-demo {
+    width: 100%;
+    height: 120px;
+    background: var(--sd-color-bg-primary);
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-3);
+  }
+
+  .shadow-demo.shadow-sm { box-shadow: var(--sd-shadow-sm); }
+  .shadow-demo.shadow-base { box-shadow: var(--sd-shadow-base); }
+  .shadow-demo.shadow-md { box-shadow: var(--sd-shadow-md); }
+  .shadow-demo.shadow-lg { box-shadow: var(--sd-shadow-lg); }
+  .shadow-demo.shadow-xl { box-shadow: var(--sd-shadow-xl); }
+  .shadow-demo.shadow-2xl { box-shadow: var(--sd-shadow-2xl); }
+  .shadow-demo.shadow-inner { box-shadow: var(--sd-shadow-inner); }
+
+  .shadow-card code {
+    display: block;
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .shadow-card p {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  pre {
+    background: var(--sd-color-bg-inverse);
+    color: var(--sd-color-text-inverse);
+    padding: var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    text-align: left;
+    padding: var(--sd-spacing-3);
+    border-bottom: 1px solid var(--sd-color-border-primary);
+  }
+
+  th {
+    font-weight: var(--sd-font-weight-semibold);
+    background: var(--sd-color-bg-secondary);
+  }
+
+  td code {
+    background: var(--sd-color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--sd-border-radius-sm);
+  }
+</style>

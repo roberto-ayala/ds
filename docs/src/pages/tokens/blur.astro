@@ -1,0 +1,290 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const blurLevels = [
+  { name: 'None', token: '--sd-blur-none', value: '0px', description: 'Sin desenfoque' },
+  { name: 'SM', token: '--sd-blur-sm', value: '4px', description: 'Desenfoque sutil' },
+  { name: 'MD', token: '--sd-blur-md', value: '8px', description: 'Desenfoque medio' },
+  { name: 'LG', token: '--sd-blur-lg', value: '16px', description: 'Desenfoque grande' },
+  { name: 'XL', token: '--sd-blur-xl', value: '24px', description: 'Desenfoque extra grande' },
+  { name: '2XL', token: '--sd-blur-2xl', value: '40px', description: 'Desenfoque muy grande' },
+  { name: '3XL', token: '--sd-blur-3xl', value: '64px', description: 'Desenfoque máximo' },
+];
+
+const specialBlurs = [
+  { name: 'Glass', token: '--sd-blur-glass', value: '12px', description: 'Efecto cristal (glassmorphism)' },
+  { name: 'Backdrop', token: '--sd-blur-backdrop', value: '8px', description: 'Para backdrop-filter' },
+];
+
+const glassExample = '.glass-card {\n  background: rgba(255, 255, 255, 0.1);\n  backdrop-filter: blur(var(--sd-blur-glass));\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  border-radius: 16px;\n  padding: 24px;\n}';
+
+const modalExample = '.modal-overlay {\n  position: fixed;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.3);\n  backdrop-filter: blur(var(--sd-blur-backdrop));\n}';
+
+const imageExample = '.blurred-image {\n  position: relative;\n  overflow: hidden;\n}\n\n.blurred-image img {\n  filter: blur(var(--sd-blur-lg));\n  transition: filter 0.3s ease;\n}\n\n.blurred-image:hover img {\n  filter: blur(var(--sd-blur-none));\n}';
+
+const loadingExample = '.loading-skeleton {\n  background: linear-gradient(\n    90deg,\n    #f0f0f0 25%,\n    #e0e0e0 50%,\n    #f0f0f0 75%\n  );\n  background-size: 200% 100%;\n  animation: loading 1.5s ease-in-out infinite;\n  filter: blur(var(--sd-blur-sm));\n}';
+---
+
+<DocsLayout title="Blur">
+  <p class="lead">
+    Tokens de desenfoque para efectos glassmorphism, modales y estados de carga.
+  </p>
+
+  <section>
+    <h2>Niveles de Blur</h2>
+    <p>Escala progresiva de desenfoque.</p>
+
+    <div class="blur-grid">
+      {blurLevels.map(({ name, token, value, description }) => (
+        <div class="blur-card">
+          <div class="blur-demo" style={`filter: blur(${value});`}>
+            <div class="demo-content"></div>
+          </div>
+          <div class="blur-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+            <p>{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Blur Especiales</h2>
+    <p>Valores específicos para casos de uso comunes.</p>
+
+    <div class="special-grid">
+      {specialBlurs.map(({ name, token, value, description }) => (
+        <div class="special-card">
+          <div class="special-demo" style={`backdrop-filter: blur(${value});`}>
+            <span>{name}</span>
+          </div>
+          <div class="special-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+            <p>{description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Glassmorphism</h2>
+    <div class="demo-section glass-bg">
+      <div class="glass-card-demo">
+        <h3>Glass Card</h3>
+        <p>Efecto de cristal translúcido con blur.</p>
+      </div>
+    </div>
+    <CodeBlock lang="css" code={glassExample} />
+  </section>
+
+  <section>
+    <h2>Modal con Backdrop Blur</h2>
+    <CodeBlock lang="css" code={modalExample} />
+  </section>
+
+  <section>
+    <h2>Imagen con Blur Hover</h2>
+    <div class="demo-section">
+      <div class="blur-image-demo">
+        <div class="placeholder-image"></div>
+      </div>
+    </div>
+    <CodeBlock lang="css" code={imageExample} />
+  </section>
+
+  <section>
+    <h2>Loading States</h2>
+    <CodeBlock lang="css" code={loadingExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .blur-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .blur-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .blur-demo {
+    height: 120px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><text x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="40" font-family="Arial">BLUR</text></svg>');
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .demo-content {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .blur-info {
+    padding: var(--sd-spacing-3);
+  }
+
+  .blur-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .blur-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .blur-info .value {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+    margin-bottom: var(--sd-spacing-2);
+  }
+
+  .blur-info p {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  .special-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .special-card {
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+    overflow: hidden;
+  }
+
+  .special-demo {
+    height: 150px;
+    background:
+      linear-gradient(135deg, #667eea 0%, #764ba2 100%),
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.1) 10px, rgba(255,255,255,.1) 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .special-demo span {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-weight: var(--sd-font-weight-bold);
+    font-size: var(--sd-font-size-lg);
+  }
+
+  .special-info {
+    padding: var(--sd-spacing-3);
+  }
+
+  .special-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .special-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .special-info .value {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+    margin-bottom: var(--sd-spacing-2);
+  }
+
+  .special-info p {
+    margin: 0;
+    font-size: var(--sd-font-size-sm);
+    color: var(--sd-color-text-secondary);
+  }
+
+  .demo-section {
+    padding: var(--sd-spacing-8);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-md);
+    margin-bottom: var(--sd-spacing-4);
+    display: flex;
+    justify-content: center;
+  }
+
+  .glass-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .glass-card-demo {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--sd-border-radius-lg);
+    padding: var(--sd-spacing-6);
+    color: white;
+    max-width: 400px;
+  }
+
+  .glass-card-demo h3 {
+    margin: 0 0 var(--sd-spacing-2) 0;
+    font-size: var(--sd-font-size-xl);
+  }
+
+  .glass-card-demo p {
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .blur-image-demo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--sd-border-radius-md);
+    cursor: pointer;
+  }
+
+  .placeholder-image {
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    filter: blur(16px);
+    transition: filter 0.3s ease;
+  }
+
+  .blur-image-demo:hover .placeholder-image {
+    filter: blur(0);
+  }
+</style>

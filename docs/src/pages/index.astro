@@ -1,0 +1,141 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Introduction">
+  <div class="hero">
+    <p class="lead">
+      Un design system framework-agnostic, modular y extensible, diseñado para ser la base de sistemas de diseño personalizados para diferentes marcas y clientes.
+    </p>
+  </div>
+
+  <section>
+    <h2>🎯 Características</h2>
+    <ul>
+      <li><strong>Framework Agnostic</strong>: Componentes base en Web Components, con wrappers para React, Vue, y Svelte</li>
+      <li><strong>Token-Based</strong>: Sistema robusto de design tokens para personalización completa</li>
+      <li><strong>Type-Safe</strong>: TypeScript en toda la codebase</li>
+      <li><strong>Accessible</strong>: WCAG 2.1 AA compliance por defecto</li>
+      <li><strong>Themeable</strong>: Sistema de temas flexible y extensible</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🚀 Quick Start</h2>
+    <p>Instala el package correspondiente a tu framework:</p>
+
+    <pre><code># Para React
+pnpm add @sd/tokens @sd/react
+
+# Para Vue
+pnpm add @sd/tokens @sd/vue
+
+# Para Svelte
+pnpm add @sd/tokens @sd/svelte
+
+# Web Components nativos
+pnpm add @sd/tokens @sd/core</code></pre>
+  </section>
+
+  <section>
+    <h2>📦 Packages</h2>
+    <div class="packages">
+      <div class="package">
+        <h3>@sd/tokens</h3>
+        <p>Design tokens (colores, tipografía, espaciado, etc)</p>
+      </div>
+      <div class="package">
+        <h3>@sd/core</h3>
+        <p>Web Components base</p>
+      </div>
+      <div class="package">
+        <h3>@sd/react</h3>
+        <p>React bindings</p>
+      </div>
+      <div class="package">
+        <h3>@sd/vue</h3>
+        <p>Vue bindings</p>
+      </div>
+      <div class="package">
+        <h3>@sd/svelte</h3>
+        <p>Svelte bindings</p>
+      </div>
+      <div class="package">
+        <h3>@sd/utils</h3>
+        <p>Utilidades compartidas</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📚 Next Steps</h2>
+    <ul>
+      <li><a href="/installation">Installation Guide</a></li>
+      <li><a href="/tokens/colors">Explore Design Tokens</a></li>
+      <li><a href="/components/button">Browse Components</a></li>
+      <li><a href="/examples/react">View Examples</a></li>
+    </ul>
+  </section>
+</DocsLayout>
+
+<style>
+  .hero {
+    margin-bottom: var(--sd-spacing-8);
+    padding: var(--sd-spacing-8);
+    background: var(--sd-color-bg-secondary);
+    border-radius: var(--sd-border-radius-lg);
+  }
+
+  .lead {
+    font-size: var(--sd-font-size-xl);
+    line-height: var(--sd-font-lineHeight-relaxed);
+    color: var(--sd-color-text-primary);
+    margin: 0;
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section h2 {
+    margin-bottom: var(--sd-spacing-4);
+    color: var(--sd-color-text-primary);
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .package {
+    padding: var(--sd-spacing-4);
+    border: 1px solid var(--sd-color-border-primary);
+    border-radius: var(--sd-border-radius-md);
+  }
+
+  .package h3 {
+    margin: 0 0 var(--sd-spacing-2) 0;
+    color: var(--sd-color-primary);
+    font-size: var(--sd-font-size-lg);
+  }
+
+  .package p {
+    margin: 0;
+    color: var(--sd-color-text-secondary);
+  }
+
+  pre {
+    background: var(--sd-color-bg-inverse);
+    color: var(--sd-color-text-inverse);
+    padding: var(--sd-spacing-4);
+    border-radius: var(--sd-border-radius-md);
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: var(--sd-font-family-mono);
+    font-size: var(--sd-font-size-sm);
+  }
+</style>

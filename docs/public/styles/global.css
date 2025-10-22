@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sd-font-family-sans);
+  color: var(--sd-color-text-primary);
+  background: var(--sd-color-bg-primary);
+  line-height: var(--sd-font-lineHeight-normal);
+}
+
+a {
+  color: var(--sd-color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--sd-font-weight-bold);
+  line-height: var(--sd-font-lineHeight-tight);
+}

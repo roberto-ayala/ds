@@ -1,0 +1,56 @@
+---
+import CodeBlock from '../../components/CodeBlock.astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+const setupExample = `import { Button, Input, Card } from '@sd/react';
+import '@sd/tokens/css';
+
+export function App() {
+  return (
+    <Card variant="elevated">
+      <h1>My App</h1>
+      <Input label="Email" />
+      <Button variant="primary">Submit</Button>
+    </Card>
+  );
+}`;
+---
+
+<DocsLayout title="React Examples">
+  <p class="lead">
+    Ejemplos de uso del design system con React.
+  </p>
+
+  <section>
+    <h2>🚧 En Construcción</h2>
+    <p>Esta página contendrá ejemplos completos de aplicaciones React usando el design system.</p>
+
+
+
+    <h3>Contenido planeado:</h3>
+    <ul>
+      <li>Formulario de login completo</li>
+      <li>Dashboard con cards y gráficos</li>
+      <li>Lista con filtros y búsqueda</li>
+      <li>Integración con React Hook Form</li>
+      <li>Temas personalizados</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Setup Básico</h2>
+    <CodeBlock lang="tsx" title="App.tsx" code={setupExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+</style>

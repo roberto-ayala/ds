@@ -1,0 +1,271 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+const iconSizes = [
+  { name: 'XS', token: '--sd-size-icon-xs', value: '12px' },
+  { name: 'SM', token: '--sd-size-icon-sm', value: '16px' },
+  { name: 'MD', token: '--sd-size-icon-md', value: '24px' },
+  { name: 'LG', token: '--sd-size-icon-lg', value: '32px' },
+  { name: 'XL', token: '--sd-size-icon-xl', value: '48px' },
+  { name: '2XL', token: '--sd-size-icon-2xl', value: '64px' },
+];
+
+const avatarSizes = [
+  { name: 'XS', token: '--sd-size-avatar-xs', value: '24px' },
+  { name: 'SM', token: '--sd-size-avatar-sm', value: '32px' },
+  { name: 'MD', token: '--sd-size-avatar-md', value: '40px' },
+  { name: 'LG', token: '--sd-size-avatar-lg', value: '48px' },
+  { name: 'XL', token: '--sd-size-avatar-xl', value: '64px' },
+  { name: '2XL', token: '--sd-size-avatar-2xl', value: '96px' },
+];
+
+const buttonHeights = [
+  { name: 'SM', token: '--sd-size-button-height-sm', value: '32px' },
+  { name: 'MD', token: '--sd-size-button-height-md', value: '40px' },
+  { name: 'LG', token: '--sd-size-button-height-lg', value: '48px' },
+  { name: 'XL', token: '--sd-size-button-height-xl', value: '56px' },
+];
+
+const containerWidths = [
+  { name: 'SM', token: '--sd-size-container-sm', value: '640px' },
+  { name: 'MD', token: '--sd-size-container-md', value: '768px' },
+  { name: 'LG', token: '--sd-size-container-lg', value: '1024px' },
+  { name: 'XL', token: '--sd-size-container-xl', value: '1280px' },
+  { name: '2XL', token: '--sd-size-container-2xl', value: '1536px' },
+];
+
+const buttonExample = '.button {\n  height: var(--sd-size-button-height-md);\n  padding: 0 var(--sd-spacing-4);\n}\n\n.button-sm {\n  height: var(--sd-size-button-height-sm);\n  padding: 0 var(--sd-spacing-3);\n}';
+
+const iconExample = '.icon {\n  width: var(--sd-size-icon-md);\n  height: var(--sd-size-icon-md);\n}\n\n.icon-lg {\n  width: var(--sd-size-icon-lg);\n  height: var(--sd-size-icon-lg);\n}';
+
+const containerExample = '.container {\n  max-width: var(--sd-size-container-lg);\n  margin: 0 auto;\n  padding: 0 var(--sd-spacing-4);\n}';
+---
+
+<DocsLayout title="Size">
+  <p class="lead">
+    Tokens de tamaño para componentes, iconos, y contenedores.
+  </p>
+
+  <section>
+    <h2>Icon Sizes</h2>
+    <p>Tamaños predefinidos para iconos.</p>
+
+    <div class="size-showcase">
+      {iconSizes.map(({ name, token, value }) => (
+        <div class="size-item">
+          <div class="icon-demo" style={`width: ${value}; height: ${value};`}>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <div class="size-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Avatar Sizes</h2>
+    <p>Tamaños para avatares y fotos de perfil.</p>
+
+    <div class="size-showcase">
+      {avatarSizes.map(({ name, token, value }) => (
+        <div class="size-item">
+          <div class="avatar-demo" style={`width: ${value}; height: ${value};`}>
+            <span>A</span>
+          </div>
+          <div class="size-info">
+            <strong>{name}</strong>
+            <code>{token}</code>
+            <span class="value">{value}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Button Heights</h2>
+    <p>Alturas estándar para botones.</p>
+
+    <div class="button-showcase">
+      {buttonHeights.map(({ name, token, value }) => (
+        <div class="button-demo-item">
+          <button class="demo-button" style={`height: ${value};`}>
+            Button {name}
+          </button>
+          <div class="size-info">
+            <code>{token}</code>
+            <span class="value">{value}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Container Widths</h2>
+    <p>Anchos máximos para contenedores responsive.</p>
+
+    <div class="container-showcase">
+      {containerWidths.map(({ name, token, value }) => (
+        <div class="container-item">
+          <strong>{name}</strong>
+          <code>{token}</code>
+          <span class="value">{value}</span>
+          <div class="container-bar" style={`width: ${value}; max-width: 100%;`}></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Uso con Botones</h2>
+    <CodeBlock lang="css" code={buttonExample} />
+  </section>
+
+  <section>
+    <h2>Uso con Iconos</h2>
+    <CodeBlock lang="css" code={iconExample} />
+  </section>
+
+  <section>
+    <h2>Uso con Contenedores</h2>
+    <CodeBlock lang="css" code={containerExample} />
+  </section>
+</DocsLayout>
+
+<style>
+  .lead {
+    font-size: var(--sd-font-size-lg);
+    color: var(--sd-color-text-secondary);
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  section {
+    margin-bottom: var(--sd-spacing-8);
+  }
+
+  .size-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sd-spacing-6);
+    margin-top: var(--sd-spacing-4);
+    align-items: flex-end;
+  }
+
+  .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sd-spacing-2);
+  }
+
+  .icon-demo {
+    color: var(--sd-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-demo {
+    background: var(--sd-color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: var(--sd-font-weight-semibold);
+  }
+
+  .size-info {
+    text-align: center;
+  }
+
+  .size-info strong {
+    display: block;
+    margin-bottom: var(--sd-spacing-1);
+    font-size: var(--sd-font-size-sm);
+  }
+
+  .size-info code {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+    margin-bottom: var(--sd-spacing-1);
+  }
+
+  .size-info .value {
+    display: block;
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+  }
+
+  .button-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .button-demo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sd-spacing-4);
+  }
+
+  .demo-button {
+    background: var(--sd-color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--sd-border-radius-md);
+    padding: 0 var(--sd-spacing-4);
+    font-weight: var(--sd-font-weight-medium);
+    cursor: pointer;
+    transition: opacity var(--sd-motion-duration-fast);
+  }
+
+  .demo-button:hover {
+    opacity: 0.9;
+  }
+
+  .container-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-4);
+    margin-top: var(--sd-spacing-4);
+  }
+
+  .container-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sd-spacing-2);
+  }
+
+  .container-item strong {
+    font-size: var(--sd-font-size-sm);
+  }
+
+  .container-item code {
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-primary);
+    font-family: var(--sd-font-family-mono);
+  }
+
+  .container-item .value {
+    font-size: var(--sd-font-size-xs);
+    color: var(--sd-color-text-tertiary);
+  }
+
+  .container-bar {
+    height: 32px;
+    background: linear-gradient(90deg, var(--sd-color-primary) 0%, var(--sd-color-secondary) 100%);
+    border-radius: var(--sd-border-radius-sm);
+  }
+</style>
